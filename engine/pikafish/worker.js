@@ -16,64 +16,47 @@ async function verifySha256(bytes, expected, label) {
   if (actual !== expected) throw new Error(`${label} SHA-256 校验失败`);
 }
 
-async function fetchNet(url, expectedSha256) {
-  const response = await fetch(url, { cache: 'force-cache' });
-  if (!response.ok) throw new Error(`NNUE 下载失败：HTTP ${response.status}`);
-  const total = Number(response.headers.get('content-length')) || 0;
-  if (!response.body) {
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    self.postMessage({ type: 'asset-progress', asset: 'nnue', loaded: bytes.byteLength, total });
-    self.postMessage({ type: 'status', text: '正在校验棋力网络…' });
-    await verifySha256(bytes, expectedSha256, 'NNUE');
-    return bytes;
-  }
-  const reader = response.body.getReader();
-  const chunks = [];
-  let loaded = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    loaded += value.byteLength;
-    self.postMessage({ type: 'asset-progress', asset: 'nnue', loaded, total });
-  }
-  const bytes = new Uint8Array(loaded);
-  let offset = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  await verifySha256(bytes, expectedSha256, 'NNUE');
-  return bytes;
+async function verifiedCache(enabled) {
+  try { return enabled ? await self.caches?.open('chuhe-pikafish-verified-v1') : null; }
+  catch { return null; }
 }
 
-async function fetchWasm(url, expectedSha256) {
-  const response = await fetch(url, { cache: 'force-cache' });
-  if (!response.ok) throw new Error(`WASM 下载失败：HTTP ${response.status}`);
+async function checkedResource(url, digest, kind, remember) {
+  const cache = await verifiedCache(remember);
+  const cached = await cache?.match(url);
+  const response = cached ?? await fetch(url, { cache: 'force-cache', redirect: 'error' });
+  if (!response.ok) throw new Error(`${kind} 下载失败：HTTP ${response.status}`);
+  const asset = kind === 'NNUE' ? 'nnue' : 'wasm';
   const total = Number(response.headers.get('content-length')) || 0;
+  let bytes;
   if (!response.body) {
-    const bytes = await response.arrayBuffer();
-    self.postMessage({ type: 'asset-progress', asset: 'wasm', loaded: bytes.byteLength, total });
-    self.postMessage({ type: 'status', text: '正在校验 WebAssembly 文件…' });
-    await verifySha256(bytes, expectedSha256, 'WASM');
-    return bytes;
+    bytes = new Uint8Array(await response.arrayBuffer());
+    self.postMessage({ type: 'asset-progress', asset, loaded: bytes.byteLength, total });
+  } else {
+    const reader = response.body.getReader();
+    const chunks = [];
+    let loaded = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      loaded += value.byteLength;
+      self.postMessage({ type: 'asset-progress', asset, loaded, total });
+    }
+    bytes = new Uint8Array(loaded);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   }
-  const reader = response.body.getReader();
-  const chunks = [];
-  let loaded = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    loaded += value.byteLength;
-    self.postMessage({ type: 'asset-progress', asset: 'wasm', loaded, total });
+  self.postMessage({ type: 'status', text: asset === 'nnue' ? '正在校验棋力网络…' : '正在校验 WebAssembly 文件…' });
+  try {
+    await verifySha256(bytes, digest, kind);
+    if (asset === 'wasm' && !(bytes[0] === 0 && bytes[1] === 97 && bytes[2] === 115 && bytes[3] === 109)) throw new Error('WebAssembly 文件头无效');
+  } catch (error) {
+    await cache?.delete(url).catch(() => {});
+    throw error;
   }
-  const bytes = new Uint8Array(loaded);
-  let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  self.postMessage({ type: 'status', text: '正在校验 WebAssembly 文件…' });
-  await verifySha256(bytes, expectedSha256, 'WASM');
-  return bytes.buffer;
+  if (cache && !cached) await cache.put(url, new Response(bytes, {headers: {'content-type': 'application/octet-stream'}})).catch(() => {});
+  return asset === 'nnue' ? bytes : bytes.buffer;
 }
 
 self.addEventListener('message', async (event) => {
@@ -81,14 +64,15 @@ self.addEventListener('message', async (event) => {
   if (message?.type === 'init') {
     try {
       self.postMessage({ type: 'status', text: '正在下载 Pikafish 棋力网络和 WebAssembly 文件…' });
-      const netPromise = fetchNet(message.netUrl, message.netSha256);
-      const wasmPromise = fetchWasm(message.wasmUrl, message.wasmSha256);
+      const [net, wasmBinary] = await Promise.all([
+        checkedResource(message.netUrl, message.netSha256, 'NNUE', message.useVerifiedCache),
+        checkedResource(message.wasmUrl, message.wasmSha256, 'WASM', message.useVerifiedCache),
+      ]);
       importScripts(message.jsUrl);
       const factory = self.Pikafish;
       if (typeof factory !== 'function') {
         throw new Error('Pikafish factory missing after script load');
       }
-      const [net, wasmBinary] = await Promise.all([netPromise, wasmPromise]);
       self.postMessage({ type: 'status', text: '下载完成，正在初始化 Pikafish…' });
       const module = await factory({
         wasmBinary,

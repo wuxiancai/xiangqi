@@ -47,18 +47,8 @@ fi
 )
 
 NET="$OUT/pikafish.nnue"
-if [ ! -s "$NET" ]; then
-  curl -fL --retry 3 "$NET_URL" -o "$NET"
-fi
-python3 - "$NET" <<'PY'
-import hashlib, pathlib, sys
-path = pathlib.Path(sys.argv[1])
-digest = hashlib.sha256(path.read_bytes()).hexdigest()
-expected = __import__('os').environ.get('PIKAFISH_NET_SHA256', '7d13d73569a9b571ba0eb20cf1596247bc2a42738967e61afef6482b231e900e')
-if digest != expected:
-    path.unlink(missing_ok=True)
-    raise SystemExit(f'NNUE SHA-256 不匹配：{digest}')
-PY
+python3 "$ROOT/scripts/publish_pikafish.py" ensure-network \
+  --path "$NET" --url "$NET_URL" --sha256 "$NET_SHA256"
 cp "$ENGINE/worker.js" "$OUT/worker.js"
 cp "$ENGINE/NNUE-License.md" "$OUT/NNUE-License.md"
 python3 - "$OUT/version.json" "$PIKAFISH_VERSION" "$REV" "$NET_SHA256" "$PIKAFISH_BUILD_PROFILE" <<'PY'

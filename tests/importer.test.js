@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { convertTextToRecord, extractText, findExistingImportedRecord, importXqfFolderFiles, MAX_IMPORT_SIZE } from '../src/importer.js';
 import { cblMovesAsText, parseCbl } from '../src/cbl.js';
 import { parseXqf, xqfMovesAsText } from '../src/xqf.js';
@@ -126,7 +126,15 @@ test('matches the same imported file when selected singly or from a different fo
   assert.equal(findExistingImportedRecord([existing], 'other/game.xqf', 'different game'), undefined);
 });
 
-test('imports the real XQF and CBL samples from the project root', async () => {
+const realSampleNames = ['饶先顺手取胜局.XQF', '韬略元机残局谱.CBL'];
+const missingRealSamples = (await Promise.all(realSampleNames.map(async (name) => {
+  try { await access(new URL(`../${name}`, import.meta.url)); return null; }
+  catch { return name; }
+}))).filter(Boolean);
+
+test('imports the real XQF and CBL samples from the project root', {
+  skip: missingRealSamples.length ? `WAITING_USER: missing real sample files: ${missingRealSamples.join(', ')}` : false,
+}, async () => {
   const readSample = async (name) => {
     const bytes = await readFile(new URL(`../${name}`, import.meta.url));
     return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);

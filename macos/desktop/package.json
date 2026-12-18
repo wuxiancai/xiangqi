@@ -1,0 +1,14 @@
+{
+  "name": "chuhe-desktop",
+  "productName": "楚河",
+  "version": "1.1.0-beta",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "package": "node package.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.5.0"
+  }
+}

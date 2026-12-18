@@ -104,6 +104,48 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
+def ensure_network(path, url, expected_sha256):
+    if len(expected_sha256) != 64 or any(character not in "0123456789abcdef" for character in expected_sha256.lower()):
+        raise RuntimeError("NNUE SHA-256 格式无效")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_symlink():
+        raise RuntimeError(f"NNUE 路径不能是符号链接：{path}")
+    if path.exists() and not path.is_file():
+        raise RuntimeError(f"NNUE 路径不是普通文件：{path}")
+    if path.is_file() and sha256_file(path) == expected_sha256.lower():
+        print(f"NNUE 已匹配：{expected_sha256.lower()}")
+        return
+
+    descriptor, temporary_name = tempfile.mkstemp(prefix=".pikafish-nnue-", dir=path.parent)
+    temporary = Path(temporary_name)
+    try:
+        with os.fdopen(descriptor, "wb") as destination:
+            last_error = None
+            for attempt in range(4):
+                try:
+                    request = urllib.request.Request(url, headers={"User-Agent": HEADERS["User-Agent"]})
+                    with urllib.request.urlopen(request, timeout=90) as response:
+                        shutil.copyfileobj(response, destination, length=1024 * 1024)
+                    last_error = None
+                    break
+                except Exception as error:
+                    last_error = error
+                    destination.seek(0)
+                    destination.truncate()
+                    if attempt < 3:
+                        time.sleep(2 ** attempt)
+            if last_error is not None:
+                raise last_error
+        digest = sha256_file(temporary)
+        if digest != expected_sha256.lower():
+            raise RuntimeError(f"下载后的 NNUE SHA-256 不匹配：{digest}")
+        os.replace(temporary, path)
+        print(f"NNUE 已更新：{expected_sha256.lower()}")
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def make_manifest(repository):
     metadata = json.loads((DIST / "version.json").read_text(encoding="utf-8"))
     assets = {}
@@ -186,13 +228,20 @@ def publish(repository, token):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("check", "manifest", "publish"))
+    parser.add_argument("action", choices=("check", "manifest", "publish", "ensure-network"))
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", "wuxiancai/xiangqi"))
+    parser.add_argument("--path", type=Path)
+    parser.add_argument("--url")
+    parser.add_argument("--sha256")
     args = parser.parse_args()
     if args.action == "check":
         check(args.repository)
     elif args.action == "manifest":
         make_manifest(args.repository)
+    elif args.action == "ensure-network":
+        if not args.path or not args.url or not args.sha256:
+            raise SystemExit("ensure-network 需要 --path、--url 和 --sha256")
+        ensure_network(args.path, args.url, args.sha256)
     else:
         token = os.environ.get("GITHUB_TOKEN")
         if not token:

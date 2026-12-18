@@ -4,9 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { chooseLocalMove, requestSuggestion } from '../src/ai.js';
 import { applyMove, coord, initialBoard, legalMoves, RED, BLACK, toICCS } from '../src/rules.js';
 
-test('the game setup defaults to the strongest local AI setting', async () => {
-  const markup = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(markup, /<option value="max" selected>最强 · 最多搜索 6 层<\/option>/);
+test('the game setup defaults to Pikafish with the medium 16-layer search depth', async () => {
+  const app = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
+  assert.match(app, /<option value="16" selected>中速 · 16 层<\/option>/);
+  assert.match(app, /<option value="ai" selected>用户 vs AI<\/option>/);
 });
 
 test('default and max strength avoid leaving a rook for a cannon capture', () => {

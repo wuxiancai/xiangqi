@@ -99,6 +99,75 @@ const VERIFIED_LOCAL_ENGINE_NET_PAIRS = new Set([
   '6a59ee2f7b105bff64d9efc2692591107787e2b1:7d13d73569a9b571ba0eb20cf1596247bc2a42738967e61afef6482b231e900e',
 ]);
 
+const OFFICIAL_PIKAFISH_API = 'https://api.github.com/repos/official-pikafish/Pikafish';
+const RELEASE_BASE = 'https://raw.githubusercontent.com/wuxiancai/xiangqi/engine-updates/releases/';
+const ENGINE_CACHE = 'chuhe-pikafish-verified-v1';
+const selectedReleaseUrl = new URL('./dist/.selected-release', import.meta.url).href;
+const releaseDate = (version) => /^Pikafish-(\d{4}-\d{2}-\d{2})(?:-compatible)?$/.exec(version ?? '')?.[1];
+
+function validateUpgradeManifest(manifest) {
+  if (manifest?.schema !== 'chuhe-pikafish/v1' || manifest.engine_api !== 1
+    || !/^Pikafish-\d{4}-\d{2}-\d{2}$/.test(manifest.version)
+    || !/^[a-f0-9]{40}$/.test(manifest.commit ?? '')
+    || !/^[a-f0-9]{64}$/.test(manifest.net_sha256 ?? '')
+    || !/^[a-z0-9-]{1,48}$/.test(manifest.build_profile ?? '')) {
+    throw new Error('线上没有可用的 Pikafish WASM 发行版');
+  }
+  const releaseId = [manifest.version, manifest.commit.slice(0, 12), manifest.net_sha256.slice(0, 12), manifest.build_profile].join('-');
+  if (manifest.release_id !== releaseId || manifest.base_url !== RELEASE_BASE + releaseId + '/') {
+    throw new Error('Pikafish 发行资源地址无效');
+  }
+  if (!['pikafish.js', 'pikafish.wasm', 'pikafish.nnue'].every((name) => /^[a-f0-9]{64}$/.test(manifest.assets?.[name]?.sha256 ?? ''))
+    || manifest.assets['pikafish.nnue'].sha256 !== manifest.net_sha256) {
+    throw new Error('Pikafish 发行资源缺少匹配的校验信息');
+  }
+}
+
+export function checkPikafishUpgrade(manifest, current) {
+  validateUpgradeManifest(manifest);
+  const previous = releaseDate(current?.version);
+  if (previous && releaseDate(manifest.version) <= previous) return false;
+  if (INCOMPATIBLE_ENGINE_NET_PAIRS.has(`${manifest.commit}:${manifest.net_sha256}`)) {
+    throw new Error('线上 Pikafish 与 NNUE 不兼容');
+  }
+  return true;
+}
+
+async function getReleaseJson(url) {
+  const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(UPDATE_FEED_TIMEOUT_MS), redirect: 'error' });
+  if (!response.ok) throw new Error(`版本服务 HTTP ${response.status}`);
+  return response.json();
+}
+
+async function getUpgradeAssets(current, onUpdate) {
+  onUpdate({ type: 'status', text: '正在检查 Pikafish 更新…' });
+  const manifest = await getReleaseJson(UPDATE_FEED);
+  if (!checkPikafishUpgrade(manifest, current)) return null;
+  const [release, commit] = await Promise.all([
+    getReleaseJson(`${OFFICIAL_PIKAFISH_API}/releases/tags/${manifest.version}`),
+    getReleaseJson(`${OFFICIAL_PIKAFISH_API}/commits/${manifest.version}`),
+  ]);
+  if (release.tag_name !== manifest.version || release.draft !== false || release.prerelease !== false
+    || commit.sha !== manifest.commit || commit.commit?.verification?.verified !== true) {
+    throw new Error('Pikafish 源码与官方签名发行版本不吻合');
+  }
+  return manifestAssets(manifest, onUpdate, true);
+}
+
+async function verifiedEngineCache() {
+  try { return await globalThis.caches?.open(ENGINE_CACHE); } catch { return null; }
+}
+
+async function saveSelectedRelease(manifest) {
+  const cache = await verifiedEngineCache();
+  if (!cache || !(await Promise.all(['pikafish.js', 'pikafish.wasm', 'pikafish.nnue']
+    .map((name) => cache.match(verifiedAssetUrl(manifest.base_url, name, manifest.assets[name]))))).every(Boolean)) return false;
+  const cached = { ...manifest };
+  delete cached.fallback;
+  await cache.put(selectedReleaseUrl, new Response(JSON.stringify(cached)));
+  return true;
+}
+
 async function sha256(bytes) {
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -114,6 +183,18 @@ async function loadEngineAssets(onUpdate = () => {}) {
       if (VERIFIED_LOCAL_ENGINE_NET_PAIRS.has(`${version.commit}:${version.net_sha256}`)) localVersion = version;
     }
   } catch {}
+
+  try {
+    const saved = await (await verifiedEngineCache())?.match(selectedReleaseUrl);
+    if (saved) {
+      const manifest = await saved.json();
+      if (checkPikafishUpgrade(manifest, localVersion)) {
+        return await manifestAssets(manifest, onUpdate, true);
+      }
+    }
+  } catch {
+    await (await verifiedEngineCache())?.delete(selectedReleaseUrl).catch(() => {});
+  }
 
   let latest = null;
   let latestError = null;
@@ -156,7 +237,7 @@ async function loadEngineAssets(onUpdate = () => {}) {
   throw new Error(`无法检查或下载最新 Pikafish：${latestError?.message ?? '版本服务不可用'}`);
 }
 
-async function manifestAssets(manifest, onUpdate = () => {}) {
+async function manifestAssets(manifest, onUpdate = () => {}, useVerifiedCache = false) {
   if (!manifest.base_url || !manifest.assets) throw new Error('引擎版本清单缺少资源地址');
   if (INCOMPATIBLE_ENGINE_NET_PAIRS.has(`${manifest.commit}:${manifest.net_sha256}`)) {
     throw new Error('此 Pikafish 与 NNUE 组合已确认不兼容，已跳过该版本');
@@ -167,11 +248,12 @@ async function manifestAssets(manifest, onUpdate = () => {}) {
   }
   const wasmUrl = verifiedAssetUrl(manifest.base_url, 'pikafish.wasm', manifest.assets['pikafish.wasm']);
   const netUrl = verifiedAssetUrl(manifest.base_url, 'pikafish.nnue', manifest.assets['pikafish.nnue']);
-  const js = await verifiedScript(manifest.base_url, manifest.assets['pikafish.js'], onUpdate);
+  const js = await verifiedScript(manifest.base_url, manifest.assets['pikafish.js'], onUpdate, useVerifiedCache);
   return {
     version: manifest,
     jsUrl: js,
     wasmUrl,
+    useVerifiedCache,
     wasmSha256: manifest.assets['pikafish.wasm']?.sha256,
     netUrl,
     netSha256: manifest.assets['pikafish.nnue']?.sha256,
@@ -185,10 +267,12 @@ function verifiedAssetUrl(baseUrl, filename, descriptor) {
   return url.href;
 }
 
-async function verifiedScript(baseUrl, descriptor, onUpdate) {
+async function verifiedScript(baseUrl, descriptor, onUpdate, useVerifiedCache) {
   const url = verifiedAssetUrl(baseUrl, 'pikafish.js', descriptor);
   onUpdate({ type: 'status', text: '正在下载引擎程序…' });
-  const response = await fetch(url, { cache: 'force-cache' });
+  const cache = useVerifiedCache ? await verifiedEngineCache() : null;
+  const cached = await cache?.match(url);
+  const response = cached ?? await fetch(url, { cache: 'force-cache', redirect: 'error' });
   if (!response.ok) throw new Error(`引擎脚本 HTTP ${response.status}`);
   const total = Number(response.headers.get('content-length')) || 0;
   let bytes;
@@ -211,7 +295,11 @@ async function verifiedScript(baseUrl, descriptor, onUpdate) {
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   }
   onUpdate({ type: 'status', text: '正在校验引擎程序…' });
-  if (await sha256(bytes) !== descriptor.sha256) throw new Error('引擎脚本 SHA-256 校验失败');
+  if (await sha256(bytes) !== descriptor.sha256) {
+    await cache?.delete(url).catch(() => {});
+    throw new Error('引擎脚本 SHA-256 校验失败');
+  }
+  if (cache && !cached) await cache.put(url, new Response(bytes)).catch(() => {});
   return URL.createObjectURL(new Blob([bytes], { type: 'text/javascript' }));
 }
 
@@ -229,6 +317,12 @@ function localAssets(version) {
   };
 }
 
+function stopError(message = 'Pikafish 搜索已取消') {
+  const error = new Error(message);
+  error.name = 'AbortError';
+  return error;
+}
+
 export class PikafishEngine {
   constructor(onUpdate = () => {}) {
     this.onUpdate = onUpdate;
@@ -244,13 +338,15 @@ export class PikafishEngine {
     this.uciLines = [];
   }
 
-  async start() {
+  async start({ upgradeFrom = null } = {}) {
     if (globalThis.isSecureContext !== true) return Promise.reject(new Error('Pikafish 多线程引擎要求安全上下文；公网请使用 HTTPS 域名访问，HTTP 仅 localhost 可用'));
     if (globalThis.crossOriginIsolated !== true) return Promise.reject(new Error('当前页面未完成跨域隔离；请确保 HTML 响应包含 COOP: same-origin 和 COEP: require-corp，检查反向代理是否转发响应头'));
     if (this.worker) return this.ready ? Promise.resolve() : Promise.reject(new Error('Pikafish 正在初始化'));
-    const assets = await loadEngineAssets((message) => this.onUpdate(message));
+    const onUpdate = (message) => this.onUpdate(message);
+    const assets = upgradeFrom ? await getUpgradeAssets(upgradeFrom, onUpdate) : await loadEngineAssets(onUpdate);
+    if (!assets) return false;
     this.onUpdate({ type: 'status', text: '正在启动 WebAssembly 引擎…' });
-    const workerUrl = new URL('./worker.js?v=engine-runtime-guard-8', import.meta.url);
+    const workerUrl = new URL('./worker.js?v=verified-upgrade-1', import.meta.url);
     const workerResponse = await fetch(workerUrl, { method: 'HEAD', cache: 'no-store' });
     if (!workerResponse.ok) throw new Error(`引擎 Worker 不可用（HTTP ${workerResponse.status}）`);
     this.version = assets.version;
@@ -260,6 +356,12 @@ export class PikafishEngine {
     try {
       await this.#startWorker(workerUrl, assets);
     } catch (error) {
+      if (upgradeFrom) throw error;
+      if (assets.useVerifiedCache) {
+        this.close();
+        await (await verifiedEngineCache())?.delete(selectedReleaseUrl).catch(() => {});
+        return this.start();
+      }
       if (!assets.version?.fallback) throw error;
       this.worker?.terminate(); this.worker = null; this.ready = false;
       if (assets.jsUrl.startsWith('blob:')) {
@@ -272,6 +374,11 @@ export class PikafishEngine {
       if (fallback.jsUrl.startsWith('blob:')) this.objectUrls.push(fallback.jsUrl);
       await this.#startWorker(workerUrl, fallback);
     }
+    return true;
+  }
+
+  async saveUpgrade() {
+    if (!this.ready || !this.version || !await saveSelectedRelease(this.version)) throw new Error('无法安全保存新版本');
   }
 
   #startWorker(workerUrl, assets) {
@@ -285,7 +392,8 @@ export class PikafishEngine {
       };
       resetInitializationTimer();
       worker.onmessage = ({ data }) => {
-        if (['ready', 'asset-progress', 'status', 'line'].includes(data.type)) resetInitializationTimer();
+        if (this.worker !== worker) return;
+        if (!this.ready && ['ready', 'asset-progress', 'status', 'line'].includes(data.type)) resetInitializationTimer();
         if (data.type === 'ready') {
           worker.postMessage({ type: 'command', command: 'uci' });
           this.onUpdate({ type: 'status', text: '引擎已加载，正在握手…' });
@@ -340,7 +448,7 @@ export class PikafishEngine {
     if (line.startsWith('info ')) {
       const info = parseUciInfoLine(line);
       const pv = line.match(/\bpv (.+)$/)?.[1]?.split(/\s+/) ?? [];
-      if (pv.length && this.pending) {
+      if (pv.length && this.pending && !this.pending.stopping) {
         const item = { ...info, pv };
         this.pending.lines.set(info.multipv, item);
         this.onUpdate({ type: 'analysis', analysisId: this.pending.id, board: this.pending.board, side: this.pending.side, lines: [...this.pending.lines.values()].sort((a, b) => a.multipv - b.multipv) });
@@ -354,7 +462,9 @@ export class PikafishEngine {
         clearTimeout(finished.watchdog);
         clearTimeout(finished.stopWatchdog);
         this.pending = null;
-        finished.resolve(bestmove);
+        // An aborted request still owns the UCI stream until its bestmove.
+        // Drain it, never publish it as the result of the next search.
+        if (!finished.stopping) finished.resolve(bestmove);
         if (this.queued) {
           const next = this.queued;
           this.queued = null;
@@ -365,21 +475,30 @@ export class PikafishEngine {
   }
 
   // Supersede an in-flight position with the newest request after UCI stops.
-  analyze(board, side, { depth = 30, moveTime = null, multiPv = 1, positionHistory = null } = {}) {
+  analyze(board, side, { depth = 30, moveTime = null, multiPv = 1, positionHistory = null, signal } = {}) {
+    if (signal?.aborted) return Promise.reject(stopError());
     if (!this.ready) return Promise.reject(new Error('Pikafish 尚未就绪'));
     const rootBoard = positionHistory?.board ?? board;
     const rootSide = positionHistory?.side ?? side;
     const moves = positionHistory?.moves ?? [];
     const request = { id: ++this.analysisId, board: [...board], side, rootBoard: [...rootBoard], rootSide, moves: moves.map(appMoveToUci), depth, moveTime, multiPv, lines: new Map() };
-    const promise = new Promise((resolve, reject) => { request.resolve = resolve; request.reject = reject; });
+    const onAbort = () => {
+      if (this.queued === request) {
+        this.queued = null;
+        request.reject(stopError());
+      } else if (this.pending === request) this.#stopPending();
+    };
+    const detachAbort = () => signal?.removeEventListener('abort', onAbort);
+    const promise = new Promise((resolve, reject) => {
+      request.resolve = (value) => { detachAbort(); resolve(value); };
+      request.reject = (error) => { detachAbort(); reject(error); };
+    });
     promise.analysisId = request.id;
+    signal?.addEventListener('abort', onAbort, { once: true });
     if (this.pending) {
-      if (this.queued) {
-        const error = new Error('分析请求已被更新局面取代'); error.name = 'AbortError';
-        this.queued.reject(error);
-      }
+      this.queued?.reject(stopError('分析请求已被更新局面取代'));
       this.queued = request;
-      this.#stopPending();
+      this.#stopPending('分析请求已被更新局面取代');
     } else this.#startAnalysis(request);
     return promise;
   }
@@ -415,12 +534,12 @@ export class PikafishEngine {
     }, delay);
   }
 
-  #stopPending() {
+  #stopPending(message) {
     const request = this.pending;
-    if (!request || !this.worker) return;
+    if (!request || !this.worker || request.stopping) return;
     request.stopping = true;
+    request.reject(stopError(message));
     clearTimeout(request.watchdog);
-    clearTimeout(request.stopWatchdog);
     request.stopWatchdog = setTimeout(() => {
       if (this.pending === request) this.#failWorker(new Error('引擎未响应停止命令，已停止引擎'));
     }, 10000);
@@ -448,11 +567,13 @@ export class PikafishEngine {
   }
 
   stop() {
+    this.queued?.reject(stopError());
+    this.queued = null;
     this.#stopPending();
   }
 
   close() {
-    const error = new Error('Pikafish 已关闭'); error.name = 'AbortError';
+    const error = stopError('Pikafish 已关闭');
     if (this.pending) clearTimeout(this.pending.watchdog);
     if (this.pending) clearTimeout(this.pending.stopWatchdog);
     this.pending?.reject(error);

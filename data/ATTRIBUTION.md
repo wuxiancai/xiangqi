@@ -13,4 +13,11 @@
 
 ## 古谱
 
-目前尚未将古谱转录加入应用数据。古籍原文年代久远不代表任意现代校订、评注和电子转录都可自由再发布。加入《梅花谱》《橘中秘》《适情雅趣》选段前，须逐个登记底本版本、可访问来源、许可依据及转录/校验记录。
+- 数据集：象棋鱼（Chinese Chess Fish Android）内置 XQF 古谱目录。
+- 来源仓库：https://github.com/zfdang/chinese-chess-fish-android
+- 固定版本：`c89b333dc9999742c772ff43bcb1c16d8a290853`
+- 仓库许可：MIT License，Copyright (c) 2024 Zhengfa Dang；完整文本见 `data/licenses/chinese-chess-fish-MIT.txt`。
+- 数据范围：从固定提交的古谱目录选取《橘中秘》10 盘、《梅花谱》10 盘、《适情雅趣》10 盘，共 30 盘 XQF 主线。
+- 本项目处理：在浏览器外只读下载 XQF，使用 `src/xqf.js` 解码初始局面与主线，再用 `src/rules.js` 逐着校验并转换为 `xiangqi-study/v1`。仅保留不超过 50 字的原始逐着注释。
+- 可复现：运行 `npm run import:ancient`。脚本固定仓库提交，任何候选只要不能完整解码或通过规则回放就不会写入 `data/records/ancient-games.json`。
+- 再分发：保留本署名、固定来源 URL、MIT License 文本和本项目修改说明。古谱原文属于历史文献，此处只对所选电子转录来源声明许可依据，不表示对底本版本作额外权利主张。

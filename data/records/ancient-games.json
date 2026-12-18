@@ -1,0 +1,4415 @@
+[
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-bcbdde072c976cb9377d",
+    "title": "橘中秘 · 01 顺炮横车破直车弃马",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/01%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E7%9B%B4%E8%BD%A6%E5%BC%83%E9%A9%AC.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "h0",
+        "to": "h6"
+      },
+      {
+        "from": "d8",
+        "to": "d1"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "a9",
+        "to": "a8"
+      },
+      {
+        "from": "b2",
+        "to": "b9"
+      },
+      {
+        "from": "b7",
+        "to": "b2"
+      },
+      {
+        "from": "g2",
+        "to": "h0"
+      },
+      {
+        "from": "e7",
+        "to": "e3"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "a8",
+        "to": "d8"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "d1",
+        "to": "d0"
+      },
+      {
+        "from": "e1",
+        "to": "d0"
+      },
+      {
+        "from": "d8",
+        "to": "f8"
+      },
+      {
+        "from": "e2",
+        "to": "f2"
+      },
+      {
+        "from": "f8",
+        "to": "f2"
+      },
+      {
+        "from": "f0",
+        "to": "e0"
+      },
+      {
+        "from": "b2",
+        "to": "e2"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "7": "&nbsp;&nbsp;&nbsp;&nbsp;策划由中路攻势扩展到侧",
+      "11": "&nbsp;&nbsp;&nbsp;&nbsp;妙着！弃",
+      "12": "&nbsp;&nbsp;&nbsp;&nbsp;去马，劣！应改走士6进5，静观其",
+      "13": "&nbsp;&nbsp;&nbsp;&nbsp;下着变五、六、十八、十",
+      "15": "&nbsp;&nbsp;&nbsp;&nbsp;ȥ",
+      "19": "&nbsp;&nbsp;&nbsp;&nbsp;去士，下着变",
+      "20": "&nbsp;&nbsp;&nbsp;&nbsp;去车，变",
+      "23": "&nbsp;&nbsp;&nbsp;&nbsp;ȥ"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-fd5159b739078f9ee9ad",
+    "title": "橘中秘 · 02 顺炮横车破直车他先上马弃马",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/02%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E7%9B%B4%E8%BD%A6%E4%BB%96%E5%85%88%E4%B8%8A%E9%A9%AC%E5%BC%83%E9%A9%AC.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "d8",
+        "to": "d1"
+      },
+      {
+        "from": "a3",
+        "to": "a4"
+      },
+      {
+        "from": "a6",
+        "to": "a5"
+      },
+      {
+        "from": "a4",
+        "to": "a5"
+      },
+      {
+        "from": "a9",
+        "to": "a5"
+      },
+      {
+        "from": "b2",
+        "to": "b9"
+      },
+      {
+        "from": "b7",
+        "to": "b2"
+      },
+      {
+        "from": "h0",
+        "to": "h2"
+      },
+      {
+        "from": "d1",
+        "to": "g1"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "b2",
+        "to": "g2"
+      },
+      {
+        "from": "g0",
+        "to": "i2"
+      },
+      {
+        "from": "e7",
+        "to": "e3"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "a5",
+        "to": "d5"
+      },
+      {
+        "from": "b0",
+        "to": "b4"
+      },
+      {
+        "from": "d5",
+        "to": "d1"
+      },
+      {
+        "from": "b4",
+        "to": "e4"
+      },
+      {
+        "from": "g2",
+        "to": "i2"
+      },
+      {
+        "from": "h2",
+        "to": "h0"
+      },
+      {
+        "from": "g1",
+        "to": "g2"
+      },
+      {
+        "from": "e4",
+        "to": "e3"
+      },
+      {
+        "from": "i2",
+        "to": "e2"
+      },
+      {
+        "from": "e1",
+        "to": "d0"
+      },
+      {
+        "from": "g6",
+        "to": "g5"
+      },
+      {
+        "from": "a2",
+        "to": "b4"
+      },
+      {
+        "from": "g7",
+        "to": "f5"
+      },
+      {
+        "from": "e3",
+        "to": "e6"
+      },
+      {
+        "from": "g9",
+        "to": "e7"
+      },
+      {
+        "from": "b4",
+        "to": "c6"
+      },
+      {
+        "from": "e2",
+        "to": "e3"
+      },
+      {
+        "from": "e6",
+        "to": "e3"
+      },
+      {
+        "from": "f5",
+        "to": "e3"
+      },
+      {
+        "from": "c6",
+        "to": "e7"
+      },
+      {
+        "from": "e3",
+        "to": "c2"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "e9",
+        "to": "e8"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "7": "&nbsp;&nbsp;&nbsp;&nbsp;下着变十",
+      "8": "&nbsp;&nbsp;&nbsp;&nbsp;先上，变十四，下着变",
+      "9": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "38": "&nbsp;&nbsp;&nbsp;&nbsp;似乎走马2进4，更好些"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-825d61ca6d48aa42d6cd",
+    "title": "橘中秘 · 03 顺炮横车破直车不食弃马",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/03%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E7%9B%B4%E8%BD%A6%E4%B8%8D%E9%A3%9F%E5%BC%83%E9%A9%AC.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "h0",
+        "to": "h6"
+      },
+      {
+        "from": "d8",
+        "to": "d1"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "a9",
+        "to": "a8"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "a8",
+        "to": "f8"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "f8",
+        "to": "f1"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "b7",
+        "to": "b1"
+      },
+      {
+        "from": "c3",
+        "to": "c4"
+      },
+      {
+        "from": "e7",
+        "to": "b7"
+      },
+      {
+        "from": "a2",
+        "to": "c3"
+      },
+      {
+        "from": "b7",
+        "to": "b0"
+      },
+      {
+        "from": "c3",
+        "to": "d1"
+      },
+      {
+        "from": "b1",
+        "to": "c1"
+      },
+      {
+        "from": "h6",
+        "to": "g6"
+      },
+      {
+        "from": "g7",
+        "to": "i8"
+      },
+      {
+        "from": "e2",
+        "to": "e6"
+      },
+      {
+        "from": "b0",
+        "to": "b2"
+      },
+      {
+        "from": "d2",
+        "to": "d4"
+      },
+      {
+        "from": "e9",
+        "to": "e8"
+      },
+      {
+        "from": "g6",
+        "to": "g8"
+      },
+      {
+        "from": "e8",
+        "to": "e7"
+      },
+      {
+        "from": "g8",
+        "to": "i8"
+      },
+      {
+        "from": "b2",
+        "to": "c2"
+      },
+      {
+        "from": "c0",
+        "to": "a2"
+      },
+      {
+        "from": "c1",
+        "to": "b1"
+      },
+      {
+        "from": "e1",
+        "to": "d2"
+      },
+      {
+        "from": "f1",
+        "to": "d1"
+      },
+      {
+        "from": "d4",
+        "to": "d1"
+      },
+      {
+        "from": "c2",
+        "to": "c0"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "b1",
+        "to": "b0"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "10": "&nbsp;&nbsp;&nbsp;&nbsp;下着变十",
+      "11": "&nbsp;&nbsp;&nbsp;&nbsp;变十一，下着变",
+      "18": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "19": "&nbsp;&nbsp;&nbsp;&nbsp;变"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-6b3406e1237152fac39b",
+    "title": "橘中秘 · 04 顺炮横车破直车用马",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/04%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E7%9B%B4%E8%BD%A6%E7%94%A8%E9%A9%AC.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "d8",
+        "to": "d1"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "c6",
+        "to": "c5"
+      },
+      {
+        "from": "h0",
+        "to": "h6"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "h6",
+        "to": "g6"
+      },
+      {
+        "from": "c7",
+        "to": "d5"
+      },
+      {
+        "from": "g3",
+        "to": "g4"
+      },
+      {
+        "from": "d5",
+        "to": "c3"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "c3",
+        "to": "e2"
+      },
+      {
+        "from": "g0",
+        "to": "e2"
+      },
+      {
+        "from": "b7",
+        "to": "b2"
+      },
+      {
+        "from": "g2",
+        "to": "f4"
+      },
+      {
+        "from": "e7",
+        "to": "e3"
+      },
+      {
+        "from": "g6",
+        "to": "g7"
+      },
+      {
+        "from": "e3",
+        "to": "g3"
+      },
+      {
+        "from": "g7",
+        "to": "b7"
+      },
+      {
+        "from": "b2",
+        "to": "e2"
+      },
+      {
+        "from": "f4",
+        "to": "e2"
+      },
+      {
+        "from": "g3",
+        "to": "g0"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "13": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "14": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "17": "&nbsp;&nbsp;&nbsp;&nbsp;下着变二、",
+      "18": "&nbsp;&nbsp;&nbsp;&nbsp;变二、四，下着变",
+      "19": "&nbsp;&nbsp;&nbsp;&nbsp;变"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-235ed73d466386c0dd60",
+    "title": "橘中秘 · 05 顺炮横车破直车用马",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/05%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E7%9B%B4%E8%BD%A6%E7%94%A8%E9%A9%AC.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "d8",
+        "to": "d1"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "c6",
+        "to": "c5"
+      },
+      {
+        "from": "h0",
+        "to": "h6"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "h6",
+        "to": "g6"
+      },
+      {
+        "from": "c7",
+        "to": "d5"
+      },
+      {
+        "from": "g3",
+        "to": "g4"
+      },
+      {
+        "from": "a6",
+        "to": "a5"
+      },
+      {
+        "from": "g4",
+        "to": "g5"
+      },
+      {
+        "from": "a5",
+        "to": "a4"
+      },
+      {
+        "from": "a3",
+        "to": "a4"
+      },
+      {
+        "from": "a9",
+        "to": "a4"
+      },
+      {
+        "from": "b2",
+        "to": "c2"
+      },
+      {
+        "from": "d1",
+        "to": "b1"
+      },
+      {
+        "from": "g5",
+        "to": "f5"
+      },
+      {
+        "from": "d5",
+        "to": "e3"
+      },
+      {
+        "from": "g2",
+        "to": "e3"
+      },
+      {
+        "from": "e7",
+        "to": "e3"
+      },
+      {
+        "from": "g6",
+        "to": "g7"
+      },
+      {
+        "from": "a4",
+        "to": "a2"
+      },
+      {
+        "from": "a0",
+        "to": "a2"
+      },
+      {
+        "from": "b1",
+        "to": "e1"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "b7",
+        "to": "b0"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "11": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "12": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "21": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "22": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "29": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "30": "&nbsp;&nbsp;&nbsp;&nbsp;变"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-0fd642206bc627ed1a53",
+    "title": "橘中秘 · 06 顺炮横车破背补士角炮",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/06%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E8%83%8C%E8%A1%A5%E5%A3%AB%E8%A7%92%E7%82%AE.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "d8",
+        "to": "d1"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "a6",
+        "to": "a5"
+      },
+      {
+        "from": "h0",
+        "to": "h6"
+      },
+      {
+        "from": "b9",
+        "to": "a7"
+      },
+      {
+        "from": "h6",
+        "to": "g6"
+      },
+      {
+        "from": "a9",
+        "to": "a8"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "a7",
+        "to": "b5"
+      },
+      {
+        "from": "g6",
+        "to": "g5"
+      },
+      {
+        "from": "b5",
+        "to": "d4"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "d4",
+        "to": "f3"
+      },
+      {
+        "from": "g5",
+        "to": "g6"
+      },
+      {
+        "from": "f3",
+        "to": "g1"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "a8",
+        "to": "f8"
+      },
+      {
+        "from": "e2",
+        "to": "f2"
+      },
+      {
+        "from": "b7",
+        "to": "b1"
+      },
+      {
+        "from": "f2",
+        "to": "f1"
+      },
+      {
+        "from": "d1",
+        "to": "e1"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "f8",
+        "to": "f1"
+      },
+      {
+        "from": "f0",
+        "to": "e0"
+      },
+      {
+        "from": "f1",
+        "to": "f4"
+      },
+      {
+        "from": "e0",
+        "to": "d0"
+      },
+      {
+        "from": "e7",
+        "to": "d7"
+      },
+      {
+        "from": "d2",
+        "to": "e2"
+      },
+      {
+        "from": "f4",
+        "to": "d4"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "15": "&nbsp;&nbsp;&nbsp;&nbsp;下着变六、",
+      "16": "&nbsp;&nbsp;&nbsp;&nbsp;变六、七，背",
+      "17": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "19": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "20": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "28": "&nbsp;&nbsp;&nbsp;&nbsp;且便炮４平"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-d577762abdc34e6c9820",
+    "title": "橘中秘 · 07 顺炮横车破先补士角炮",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/07%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E5%85%88%E8%A1%A5%E5%A3%AB%E8%A7%92%E7%82%AE.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "a6",
+        "to": "a5"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      },
+      {
+        "from": "b9",
+        "to": "a7"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "a9",
+        "to": "b9"
+      },
+      {
+        "from": "b0",
+        "to": "b4"
+      },
+      {
+        "from": "d8",
+        "to": "d5"
+      },
+      {
+        "from": "g3",
+        "to": "g4"
+      },
+      {
+        "from": "a7",
+        "to": "b5"
+      },
+      {
+        "from": "b4",
+        "to": "f4"
+      },
+      {
+        "from": "b5",
+        "to": "c3"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "b7",
+        "to": "c7"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "6": "&nbsp;&nbsp;&nbsp;&nbsp;先",
+      "7": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "8": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "9": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "10": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "12": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "13": "&nbsp;&nbsp;&nbsp;&nbsp;变七，下着变",
+      "14": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "19": "&nbsp;&nbsp;&nbsp;&nbsp;下着变二、",
+      "20": "&nbsp;&nbsp;&nbsp;&nbsp;变二、",
+      "21": "&nbsp;&nbsp;&nbsp;&nbsp;以得子为主（原注"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-7e6066d91c34d57c0192",
+    "title": "橘中秘 · 08 顺炮窝心横车破士角炮",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/08%20%E9%A1%BA%E7%82%AE%E7%AA%9D%E5%BF%83%E6%A8%AA%E8%BD%A6%E7%A0%B4%E5%A3%AB%E8%A7%92%E7%82%AE.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "e7",
+        "to": "e8"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      },
+      {
+        "from": "b7",
+        "to": "e7"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "b0",
+        "to": "b6"
+      },
+      {
+        "from": "e6",
+        "to": "e5"
+      },
+      {
+        "from": "b6",
+        "to": "c6"
+      },
+      {
+        "from": "c7",
+        "to": "e6"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "e7",
+        "to": "e4"
+      },
+      {
+        "from": "d2",
+        "to": "d0"
+      },
+      {
+        "from": "d8",
+        "to": "d2"
+      },
+      {
+        "from": "g2",
+        "to": "e3"
+      },
+      {
+        "from": "e4",
+        "to": "e2"
+      },
+      {
+        "from": "e1",
+        "to": "d2"
+      },
+      {
+        "from": "e8",
+        "to": "e3"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "9": "&nbsp;&nbsp;&nbsp;&nbsp;窝",
+      "19": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "20": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "21": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "22": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "23": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "24": "&nbsp;&nbsp;&nbsp;&nbsp;变"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-24aa147296ecab067301",
+    "title": "橘中秘 · 09 顺炮横车破夹马炮",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/09%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E5%A4%B9%E9%A9%AC%E7%82%AE.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      },
+      {
+        "from": "d8",
+        "to": "d3"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "d3",
+        "to": "c3"
+      },
+      {
+        "from": "c2",
+        "to": "e3"
+      },
+      {
+        "from": "b7",
+        "to": "b3"
+      },
+      {
+        "from": "e3",
+        "to": "g4"
+      },
+      {
+        "from": "g6",
+        "to": "g5"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "7": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "8": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "9": "&nbsp;&nbsp;&nbsp;&nbsp;下着变二、",
+      "10": "&nbsp;&nbsp;&nbsp;&nbsp;变二、"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-92197a3aedeee651d604",
+    "title": "橘中秘 · 10 顺炮直车左炮巡河破横车",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "未完",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（橘中秘）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/01%20%E6%A9%98%E4%B8%AD%E7%A7%98/1%20%E5%BE%97%E5%85%88/10%20%E9%A1%BA%E7%82%AE%E7%9B%B4%E8%BD%A6%E5%B7%A6%E7%82%AE%E5%B7%A1%E6%B2%B3%E7%A0%B4%E6%A8%AA%E8%BD%A6.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "h9"
+      },
+      {
+        "from": "i0",
+        "to": "i1"
+      },
+      {
+        "from": "h9",
+        "to": "h3"
+      },
+      {
+        "from": "i1",
+        "to": "d1"
+      },
+      {
+        "from": "h3",
+        "to": "g3"
+      },
+      {
+        "from": "d1",
+        "to": "d7"
+      },
+      {
+        "from": "b7",
+        "to": "b5"
+      },
+      {
+        "from": "d7",
+        "to": "d5"
+      },
+      {
+        "from": "b5",
+        "to": "a5"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "c6",
+        "to": "c5"
+      },
+      {
+        "from": "d5",
+        "to": "c5"
+      },
+      {
+        "from": "c9",
+        "to": "a7"
+      },
+      {
+        "from": "c5",
+        "to": "b5"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "b5",
+        "to": "f5"
+      },
+      {
+        "from": "a9",
+        "to": "b9"
+      },
+      {
+        "from": "b2",
+        "to": "c2"
+      },
+      {
+        "from": "c7",
+        "to": "b5"
+      },
+      {
+        "from": "f5",
+        "to": "f7"
+      },
+      {
+        "from": "b5",
+        "to": "d4"
+      },
+      {
+        "from": "c2",
+        "to": "d2"
+      },
+      {
+        "from": "a5",
+        "to": "g5"
+      },
+      {
+        "from": "g2",
+        "to": "i1"
+      },
+      {
+        "from": "e7",
+        "to": "e3"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "b9",
+        "to": "b1"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "b1",
+        "to": "d1"
+      },
+      {
+        "from": "b0",
+        "to": "b2"
+      },
+      {
+        "from": "g5",
+        "to": "g0"
+      },
+      {
+        "from": "i1",
+        "to": "g0"
+      },
+      {
+        "from": "g3",
+        "to": "g0"
+      },
+      {
+        "from": "f7",
+        "to": "f1"
+      },
+      {
+        "from": "d4",
+        "to": "e2"
+      },
+      {
+        "from": "d2",
+        "to": "d4"
+      },
+      {
+        "from": "g0",
+        "to": "f0"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "d1",
+        "to": "d0"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;（一本",
+      "11": "&nbsp;&nbsp;&nbsp;&nbsp;下着变九、十",
+      "12": "&nbsp;&nbsp;&nbsp;&nbsp;变九、十",
+      "17": "&nbsp;&nbsp;&nbsp;&nbsp;下着变五、",
+      "18": "&nbsp;&nbsp;&nbsp;&nbsp;变五、",
+      "27": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "28": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "30": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "31": "&nbsp;&nbsp;&nbsp;&nbsp;变",
+      "34": "&nbsp;&nbsp;&nbsp;&nbsp;下着变",
+      "35": "&nbsp;&nbsp;&nbsp;&nbsp;变"
+    },
+    "tags": [
+      "古谱",
+      "橘中秘",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-fcbecd3d863ab5d491d3",
+    "title": "梅花谱 · 01 顺炮横车破士角炮",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/01%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E7%A0%B4%E5%A3%AB%E8%A7%92%E7%82%AE.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "d8",
+        "to": "d1"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "c6",
+        "to": "c5"
+      },
+      {
+        "from": "h0",
+        "to": "h5"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "h5",
+        "to": "c5"
+      },
+      {
+        "from": "c7",
+        "to": "d5"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "d5",
+        "to": "f4"
+      },
+      {
+        "from": "g3",
+        "to": "g4"
+      },
+      {
+        "from": "f4",
+        "to": "e2"
+      },
+      {
+        "from": "g0",
+        "to": "e2"
+      },
+      {
+        "from": "b7",
+        "to": "b2"
+      },
+      {
+        "from": "g2",
+        "to": "f4"
+      },
+      {
+        "from": "e7",
+        "to": "e3"
+      },
+      {
+        "from": "c5",
+        "to": "d5"
+      },
+      {
+        "from": "a9",
+        "to": "a8"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "a8",
+        "to": "h8"
+      },
+      {
+        "from": "b0",
+        "to": "b2"
+      },
+      {
+        "from": "d1",
+        "to": "e1"
+      },
+      {
+        "from": "e0",
+        "to": "d0"
+      },
+      {
+        "from": "e1",
+        "to": "e0"
+      }
+    ],
+    "annotations": {
+      "18": "&nbsp;&nbsp;&nbsp;&nbsp;应先走车1平2，红如马四进二则黑可车3平"
+    },
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-72d72d2bfb12e257b966",
+    "title": "梅花谱 · 02 顺炮直车破横车",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/02%20%E9%A1%BA%E7%82%AE%E7%9B%B4%E8%BD%A6%E7%A0%B4%E6%A8%AA%E8%BD%A6.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "h9"
+      },
+      {
+        "from": "i0",
+        "to": "i1"
+      },
+      {
+        "from": "h9",
+        "to": "h3"
+      },
+      {
+        "from": "i1",
+        "to": "d1"
+      },
+      {
+        "from": "h3",
+        "to": "g3"
+      },
+      {
+        "from": "d1",
+        "to": "d8"
+      },
+      {
+        "from": "b9",
+        "to": "a7"
+      },
+      {
+        "from": "d8",
+        "to": "d7"
+      },
+      {
+        "from": "b7",
+        "to": "b5"
+      },
+      {
+        "from": "d7",
+        "to": "d5"
+      },
+      {
+        "from": "b5",
+        "to": "a5"
+      },
+      {
+        "from": "c0",
+        "to": "a2"
+      },
+      {
+        "from": "a9",
+        "to": "b9"
+      },
+      {
+        "from": "b0",
+        "to": "d1"
+      },
+      {
+        "from": "g3",
+        "to": "g5"
+      },
+      {
+        "from": "d5",
+        "to": "d8"
+      },
+      {
+        "from": "f9",
+        "to": "e8"
+      },
+      {
+        "from": "b2",
+        "to": "c2"
+      },
+      {
+        "from": "e7",
+        "to": "d7"
+      },
+      {
+        "from": "d1",
+        "to": "f2"
+      },
+      {
+        "from": "g9",
+        "to": "e7"
+      },
+      {
+        "from": "a0",
+        "to": "a1"
+      },
+      {
+        "from": "g5",
+        "to": "g3"
+      },
+      {
+        "from": "f2",
+        "to": "e4"
+      },
+      {
+        "from": "g3",
+        "to": "f3"
+      },
+      {
+        "from": "g2",
+        "to": "h4"
+      },
+      {
+        "from": "f3",
+        "to": "f7"
+      },
+      {
+        "from": "h4",
+        "to": "g6"
+      },
+      {
+        "from": "a5",
+        "to": "d5"
+      },
+      {
+        "from": "d8",
+        "to": "a8"
+      },
+      {
+        "from": "b9",
+        "to": "b0"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "d7",
+        "to": "d0"
+      },
+      {
+        "from": "e1",
+        "to": "d0"
+      },
+      {
+        "from": "e9",
+        "to": "f9"
+      },
+      {
+        "from": "c2",
+        "to": "c1"
+      },
+      {
+        "from": "f7",
+        "to": "f0"
+      },
+      {
+        "from": "e0",
+        "to": "e1"
+      },
+      {
+        "from": "b0",
+        "to": "d0"
+      },
+      {
+        "from": "a8",
+        "to": "d8"
+      },
+      {
+        "from": "d5",
+        "to": "d1"
+      }
+    ],
+    "annotations": {
+      "11": "&nbsp;&nbsp;&nbsp;&nbsp;正着应走马八进",
+      "36": "&nbsp;&nbsp;&nbsp;&nbsp;应炮3"
+    },
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-298ea72b058c48ac436a",
+    "title": "梅花谱 · 03 列手炮局",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/03%20%E5%88%97%E6%89%8B%E7%82%AE%E5%B1%80.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "b2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "i2"
+      },
+      {
+        "from": "i9",
+        "to": "h9"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "e7",
+        "to": "e3"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "b7",
+        "to": "e7"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "h2",
+        "to": "h4"
+      },
+      {
+        "from": "g6",
+        "to": "g5"
+      },
+      {
+        "from": "i3",
+        "to": "i4"
+      },
+      {
+        "from": "e6",
+        "to": "e5"
+      },
+      {
+        "from": "b0",
+        "to": "b6"
+      },
+      {
+        "from": "c7",
+        "to": "e6"
+      },
+      {
+        "from": "b6",
+        "to": "c6"
+      },
+      {
+        "from": "e7",
+        "to": "e8"
+      },
+      {
+        "from": "g3",
+        "to": "g4"
+      },
+      {
+        "from": "c9",
+        "to": "e7"
+      },
+      {
+        "from": "h4",
+        "to": "e4"
+      },
+      {
+        "from": "h9",
+        "to": "h0"
+      },
+      {
+        "from": "i2",
+        "to": "h0"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "g4",
+        "to": "g5"
+      },
+      {
+        "from": "e6",
+        "to": "g5"
+      },
+      {
+        "from": "c6",
+        "to": "g6"
+      },
+      {
+        "from": "g7",
+        "to": "e6"
+      },
+      {
+        "from": "c3",
+        "to": "c4"
+      },
+      {
+        "from": "a9",
+        "to": "c9"
+      },
+      {
+        "from": "c0",
+        "to": "a2"
+      },
+      {
+        "from": "c9",
+        "to": "b9"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "b9",
+        "to": "b3"
+      },
+      {
+        "from": "g2",
+        "to": "h4"
+      },
+      {
+        "from": "b3",
+        "to": "c3"
+      },
+      {
+        "from": "c2",
+        "to": "a1"
+      },
+      {
+        "from": "e6",
+        "to": "f4"
+      },
+      {
+        "from": "h4",
+        "to": "f5"
+      },
+      {
+        "from": "c3",
+        "to": "g3"
+      },
+      {
+        "from": "g0",
+        "to": "i2"
+      },
+      {
+        "from": "g3",
+        "to": "h3"
+      },
+      {
+        "from": "e2",
+        "to": "b2"
+      },
+      {
+        "from": "e4",
+        "to": "d4"
+      },
+      {
+        "from": "b2",
+        "to": "b9"
+      },
+      {
+        "from": "e7",
+        "to": "c9"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "h3",
+        "to": "f3"
+      },
+      {
+        "from": "e1",
+        "to": "f2"
+      },
+      {
+        "from": "f3",
+        "to": "f2"
+      },
+      {
+        "from": "f0",
+        "to": "e0"
+      },
+      {
+        "from": "f2",
+        "to": "f1"
+      },
+      {
+        "from": "g6",
+        "to": "d6"
+      },
+      {
+        "from": "f4",
+        "to": "e2"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "f1",
+        "to": "e1"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-747e8d77a4496f07a112",
+    "title": "梅花谱 · 04 横车夹马炮破单提马",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/04%20%E6%A8%AA%E8%BD%A6%E5%A4%B9%E9%A9%AC%E7%82%AE%E7%A0%B4%E5%8D%95%E6%8F%90%E9%A9%AC.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "b7",
+        "to": "b2"
+      },
+      {
+        "from": "g0",
+        "to": "e2"
+      },
+      {
+        "from": "e6",
+        "to": "e5"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "a9",
+        "to": "b9"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "g7",
+        "to": "e6"
+      },
+      {
+        "from": "h2",
+        "to": "h9"
+      },
+      {
+        "from": "e6",
+        "to": "f4"
+      },
+      {
+        "from": "h0",
+        "to": "g0"
+      },
+      {
+        "from": "f4",
+        "to": "e2"
+      },
+      {
+        "from": "c0",
+        "to": "e2"
+      },
+      {
+        "from": "b2",
+        "to": "e2"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "i8",
+        "to": "f8"
+      },
+      {
+        "from": "e1",
+        "to": "f2"
+      },
+      {
+        "from": "e2",
+        "to": "a2"
+      }
+    ],
+    "annotations": {
+      "10": "&nbsp;&nbsp;&nbsp;&nbsp;炮4进5较有"
+    },
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-3c229b6447c195a8bb9e",
+    "title": "梅花谱 · 05 横车破右车单提马局",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/05%20%E6%A8%AA%E8%BD%A6%E7%A0%B4%E5%8F%B3%E8%BD%A6%E5%8D%95%E6%8F%90%E9%A9%AC%E5%B1%80.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "i2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "c0",
+        "to": "e2"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "h2",
+        "to": "f2"
+      },
+      {
+        "from": "d9",
+        "to": "e8"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "e6",
+        "to": "e5"
+      },
+      {
+        "from": "h0",
+        "to": "h4"
+      },
+      {
+        "from": "c7",
+        "to": "e6"
+      },
+      {
+        "from": "c3",
+        "to": "c4"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "c6",
+        "to": "c5"
+      },
+      {
+        "from": "a0",
+        "to": "d0"
+      },
+      {
+        "from": "a9",
+        "to": "a8"
+      },
+      {
+        "from": "e4",
+        "to": "e5"
+      },
+      {
+        "from": "e7",
+        "to": "e5"
+      },
+      {
+        "from": "h4",
+        "to": "d4"
+      },
+      {
+        "from": "d8",
+        "to": "d4"
+      },
+      {
+        "from": "d0",
+        "to": "d4"
+      },
+      {
+        "from": "a8",
+        "to": "c8"
+      },
+      {
+        "from": "c4",
+        "to": "c5"
+      },
+      {
+        "from": "c8",
+        "to": "c5"
+      },
+      {
+        "from": "b2",
+        "to": "b0"
+      },
+      {
+        "from": "e5",
+        "to": "g5"
+      },
+      {
+        "from": "d4",
+        "to": "g4"
+      },
+      {
+        "from": "b7",
+        "to": "e7"
+      },
+      {
+        "from": "b0",
+        "to": "b9"
+      },
+      {
+        "from": "c9",
+        "to": "a7"
+      },
+      {
+        "from": "i3",
+        "to": "i4"
+      },
+      {
+        "from": "e6",
+        "to": "d4"
+      },
+      {
+        "from": "c2",
+        "to": "e3"
+      },
+      {
+        "from": "d4",
+        "to": "b3"
+      },
+      {
+        "from": "f2",
+        "to": "f1"
+      },
+      {
+        "from": "c5",
+        "to": "c3"
+      },
+      {
+        "from": "i2",
+        "to": "h4"
+      },
+      {
+        "from": "c3",
+        "to": "e3"
+      },
+      {
+        "from": "h4",
+        "to": "g6"
+      },
+      {
+        "from": "e7",
+        "to": "e4"
+      },
+      {
+        "from": "g4",
+        "to": "g5"
+      },
+      {
+        "from": "e3",
+        "to": "d3"
+      },
+      {
+        "from": "g5",
+        "to": "e5"
+      },
+      {
+        "from": "b3",
+        "to": "d2"
+      },
+      {
+        "from": "e0",
+        "to": "d0"
+      },
+      {
+        "from": "d2",
+        "to": "b1"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-6091355f5f0e7bf5466d",
+    "title": "梅花谱 · 06 横车鸳鸯马破右单提马",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/06%20%E6%A8%AA%E8%BD%A6%E9%B8%B3%E9%B8%AF%E9%A9%AC%E7%A0%B4%E5%8F%B3%E5%8D%95%E6%8F%90%E9%A9%AC.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "i2"
+      },
+      {
+        "from": "i9",
+        "to": "i8"
+      },
+      {
+        "from": "c0",
+        "to": "e2"
+      },
+      {
+        "from": "e6",
+        "to": "e5"
+      },
+      {
+        "from": "h2",
+        "to": "f2"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "g7",
+        "to": "e6"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "i8",
+        "to": "d8"
+      },
+      {
+        "from": "a0",
+        "to": "d0"
+      },
+      {
+        "from": "a9",
+        "to": "a8"
+      },
+      {
+        "from": "d0",
+        "to": "d8"
+      },
+      {
+        "from": "a8",
+        "to": "d8"
+      },
+      {
+        "from": "b2",
+        "to": "b9"
+      },
+      {
+        "from": "e6",
+        "to": "c5"
+      },
+      {
+        "from": "e4",
+        "to": "e5"
+      },
+      {
+        "from": "c5",
+        "to": "d3"
+      },
+      {
+        "from": "f2",
+        "to": "f1"
+      },
+      {
+        "from": "e7",
+        "to": "e2"
+      },
+      {
+        "from": "e1",
+        "to": "d2"
+      },
+      {
+        "from": "e2",
+        "to": "c2"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "b7",
+        "to": "e7"
+      },
+      {
+        "from": "e5",
+        "to": "f5"
+      },
+      {
+        "from": "d8",
+        "to": "b8"
+      },
+      {
+        "from": "b9",
+        "to": "a9"
+      },
+      {
+        "from": "b8",
+        "to": "b0"
+      },
+      {
+        "from": "e0",
+        "to": "e1"
+      },
+      {
+        "from": "b0",
+        "to": "b4"
+      },
+      {
+        "from": "f1",
+        "to": "g1"
+      },
+      {
+        "from": "b4",
+        "to": "e4"
+      },
+      {
+        "from": "e1",
+        "to": "d1"
+      },
+      {
+        "from": "d3",
+        "to": "f2"
+      },
+      {
+        "from": "g0",
+        "to": "e2"
+      },
+      {
+        "from": "e4",
+        "to": "e2"
+      },
+      {
+        "from": "g1",
+        "to": "e1"
+      },
+      {
+        "from": "e7",
+        "to": "e1"
+      },
+      {
+        "from": "d2",
+        "to": "e1"
+      },
+      {
+        "from": "e2",
+        "to": "e1"
+      },
+      {
+        "from": "d1",
+        "to": "d2"
+      },
+      {
+        "from": "e1",
+        "to": "d1"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-3b852f1e98adbf5ff30a",
+    "title": "梅花谱 · 07 直车对直车局（起马－中炮）",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/07%20%E7%9B%B4%E8%BD%A6%E5%AF%B9%E7%9B%B4%E8%BD%A6%E5%B1%80%EF%BC%88%E8%B5%B7%E9%A9%AC%EF%BC%8D%E4%B8%AD%E7%82%AE%EF%BC%89.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "c6",
+        "to": "c5"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "i9",
+        "to": "h9"
+      },
+      {
+        "from": "h0",
+        "to": "h6"
+      },
+      {
+        "from": "b7",
+        "to": "b6"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      },
+      {
+        "from": "b6",
+        "to": "c6"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "d9",
+        "to": "e8"
+      },
+      {
+        "from": "c2",
+        "to": "e3"
+      },
+      {
+        "from": "g6",
+        "to": "g5"
+      },
+      {
+        "from": "h6",
+        "to": "h4"
+      },
+      {
+        "from": "a9",
+        "to": "b9"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "c6",
+        "to": "c3"
+      },
+      {
+        "from": "g3",
+        "to": "g4"
+      },
+      {
+        "from": "c9",
+        "to": "e7"
+      },
+      {
+        "from": "g4",
+        "to": "g5"
+      },
+      {
+        "from": "e7",
+        "to": "g5"
+      },
+      {
+        "from": "e4",
+        "to": "e5"
+      },
+      {
+        "from": "g5",
+        "to": "e7"
+      },
+      {
+        "from": "e5",
+        "to": "e6"
+      },
+      {
+        "from": "g7",
+        "to": "e6"
+      },
+      {
+        "from": "e2",
+        "to": "e6"
+      },
+      {
+        "from": "c7",
+        "to": "e6"
+      },
+      {
+        "from": "d2",
+        "to": "e2"
+      },
+      {
+        "from": "e6",
+        "to": "g5"
+      },
+      {
+        "from": "e3",
+        "to": "g4"
+      },
+      {
+        "from": "c3",
+        "to": "c4"
+      },
+      {
+        "from": "g4",
+        "to": "e5"
+      },
+      {
+        "from": "c4",
+        "to": "e4"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "b9",
+        "to": "b3"
+      },
+      {
+        "from": "h4",
+        "to": "f4"
+      },
+      {
+        "from": "h7",
+        "to": "h0"
+      },
+      {
+        "from": "g2",
+        "to": "h0"
+      },
+      {
+        "from": "h9",
+        "to": "h0"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "h0",
+        "to": "g0"
+      },
+      {
+        "from": "f0",
+        "to": "f1"
+      },
+      {
+        "from": "b3",
+        "to": "i3"
+      },
+      {
+        "from": "f4",
+        "to": "g4"
+      },
+      {
+        "from": "i3",
+        "to": "i1"
+      },
+      {
+        "from": "f1",
+        "to": "f2"
+      },
+      {
+        "from": "g0",
+        "to": "g4"
+      },
+      {
+        "from": "e5",
+        "to": "g4"
+      },
+      {
+        "from": "g5",
+        "to": "i4"
+      },
+      {
+        "from": "e2",
+        "to": "d2"
+      },
+      {
+        "from": "i4",
+        "to": "g3"
+      },
+      {
+        "from": "g4",
+        "to": "e3"
+      },
+      {
+        "from": "e4",
+        "to": "e6"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "i1",
+        "to": "f1"
+      },
+      {
+        "from": "e3",
+        "to": "f1"
+      },
+      {
+        "from": "g3",
+        "to": "e4"
+      }
+    ],
+    "annotations": {
+      "26": "&nbsp;&nbsp;&nbsp;&nbsp;应马5",
+      "38": "&nbsp;&nbsp;&nbsp;&nbsp;应炮5"
+    },
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-059a81cae71ee8cd82c2",
+    "title": "梅花谱 · 08 直车马炮局",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/08%20%E7%9B%B4%E8%BD%A6%E9%A9%AC%E7%82%AE%E5%B1%80.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "i2"
+      },
+      {
+        "from": "i9",
+        "to": "h9"
+      },
+      {
+        "from": "h2",
+        "to": "f2"
+      },
+      {
+        "from": "e6",
+        "to": "e5"
+      },
+      {
+        "from": "c0",
+        "to": "e2"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "g7",
+        "to": "e6"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "e7",
+        "to": "e4"
+      },
+      {
+        "from": "a0",
+        "to": "d0"
+      },
+      {
+        "from": "b7",
+        "to": "e7"
+      },
+      {
+        "from": "b2",
+        "to": "b6"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "c3",
+        "to": "c4"
+      },
+      {
+        "from": "a9",
+        "to": "b9"
+      },
+      {
+        "from": "b6",
+        "to": "e6"
+      },
+      {
+        "from": "c7",
+        "to": "e6"
+      },
+      {
+        "from": "d0",
+        "to": "d6"
+      },
+      {
+        "from": "e6",
+        "to": "f4"
+      },
+      {
+        "from": "d6",
+        "to": "d4"
+      },
+      {
+        "from": "f4",
+        "to": "e6"
+      },
+      {
+        "from": "d4",
+        "to": "d5"
+      },
+      {
+        "from": "h9",
+        "to": "h2"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "h2",
+        "to": "f2"
+      },
+      {
+        "from": "e0",
+        "to": "d0"
+      },
+      {
+        "from": "d9",
+        "to": "e8"
+      },
+      {
+        "from": "e1",
+        "to": "f2"
+      },
+      {
+        "from": "e7",
+        "to": "d7"
+      },
+      {
+        "from": "d5",
+        "to": "e5"
+      },
+      {
+        "from": "b9",
+        "to": "b5"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "e6",
+        "to": "d4"
+      },
+      {
+        "from": "d0",
+        "to": "e0"
+      },
+      {
+        "from": "d4",
+        "to": "c2"
+      },
+      {
+        "from": "e2",
+        "to": "c0"
+      },
+      {
+        "from": "b5",
+        "to": "b0"
+      },
+      {
+        "from": "g0",
+        "to": "e2"
+      },
+      {
+        "from": "d7",
+        "to": "d1"
+      }
+    ],
+    "annotations": {
+      "1": "&nbsp;&nbsp;&nbsp;&nbsp;应付进中兵黑应反架当头炮，不至于被",
+      "8": "&nbsp;&nbsp;&nbsp;&nbsp;应炮6"
+    },
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-a89018edba9fa4b0da0a",
+    "title": "梅花谱 · 09 直车破单提马局",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/01%20%E5%BE%97%E5%85%88/09%20%E7%9B%B4%E8%BD%A6%E7%A0%B4%E5%8D%95%E6%8F%90%E9%A9%AC%E5%B1%80.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "i9",
+        "to": "h9"
+      },
+      {
+        "from": "i0",
+        "to": "h0"
+      },
+      {
+        "from": "h9",
+        "to": "h3"
+      },
+      {
+        "from": "g3",
+        "to": "g4"
+      },
+      {
+        "from": "e6",
+        "to": "e5"
+      },
+      {
+        "from": "g0",
+        "to": "e2"
+      },
+      {
+        "from": "b9",
+        "to": "c7"
+      },
+      {
+        "from": "g2",
+        "to": "f4"
+      },
+      {
+        "from": "e7",
+        "to": "e3"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "f4",
+        "to": "g6"
+      },
+      {
+        "from": "c9",
+        "to": "e7"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "b7",
+        "to": "b2"
+      },
+      {
+        "from": "a0",
+        "to": "b0"
+      },
+      {
+        "from": "a9",
+        "to": "b9"
+      },
+      {
+        "from": "h0",
+        "to": "f0"
+      },
+      {
+        "from": "d9",
+        "to": "e8"
+      },
+      {
+        "from": "f0",
+        "to": "f6"
+      },
+      {
+        "from": "g7",
+        "to": "e6"
+      },
+      {
+        "from": "g4",
+        "to": "g5"
+      },
+      {
+        "from": "h3",
+        "to": "i3"
+      },
+      {
+        "from": "h2",
+        "to": "i2"
+      },
+      {
+        "from": "i3",
+        "to": "g3"
+      },
+      {
+        "from": "g6",
+        "to": "f8"
+      },
+      {
+        "from": "e6",
+        "to": "f4"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "b2",
+        "to": "b1"
+      },
+      {
+        "from": "f6",
+        "to": "c6"
+      },
+      {
+        "from": "g3",
+        "to": "g0"
+      },
+      {
+        "from": "e2",
+        "to": "g0"
+      },
+      {
+        "from": "f4",
+        "to": "g2"
+      }
+    ],
+    "annotations": {
+      "18": "&nbsp;&nbsp;&nbsp;&nbsp;可走车1进1出动子",
+      "31": "&nbsp;&nbsp;&nbsp;&nbsp;有关车的妙"
+    },
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-ce9b5bb8ce406ff499e0",
+    "title": "梅花谱 · 01 顺炮横车变叠炮局",
+    "category": [
+      "古谱",
+      "开局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "黑胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（梅花谱）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E5%85%A8%E5%B1%80/02%20%E6%A2%85%E8%8A%B1%E8%B0%B1/02%20%E8%AE%A9%E5%85%88/01%20%E9%A1%BA%E7%82%AE%E6%A8%AA%E8%BD%A6%E5%8F%98%E5%8F%A0%E7%82%AE%E5%B1%80.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w"
+    },
+    "moves": [
+      {
+        "from": "h7",
+        "to": "e7"
+      },
+      {
+        "from": "h2",
+        "to": "e2"
+      },
+      {
+        "from": "h9",
+        "to": "g7"
+      },
+      {
+        "from": "h0",
+        "to": "g2"
+      },
+      {
+        "from": "i9",
+        "to": "h9"
+      },
+      {
+        "from": "i0",
+        "to": "i1"
+      },
+      {
+        "from": "b7",
+        "to": "c7"
+      },
+      {
+        "from": "a3",
+        "to": "a4"
+      },
+      {
+        "from": "b9",
+        "to": "a7"
+      },
+      {
+        "from": "b0",
+        "to": "a2"
+      },
+      {
+        "from": "a9",
+        "to": "b9"
+      },
+      {
+        "from": "b2",
+        "to": "b4"
+      },
+      {
+        "from": "b9",
+        "to": "b5"
+      },
+      {
+        "from": "i1",
+        "to": "d1"
+      },
+      {
+        "from": "d9",
+        "to": "e8"
+      },
+      {
+        "from": "d1",
+        "to": "d4"
+      },
+      {
+        "from": "h9",
+        "to": "h3"
+      },
+      {
+        "from": "e2",
+        "to": "b2"
+      },
+      {
+        "from": "b5",
+        "to": "f5"
+      },
+      {
+        "from": "b4",
+        "to": "b3"
+      },
+      {
+        "from": "h3",
+        "to": "g3"
+      },
+      {
+        "from": "c0",
+        "to": "e2"
+      },
+      {
+        "from": "f5",
+        "to": "f1"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "c7",
+        "to": "d7"
+      },
+      {
+        "from": "a2",
+        "to": "b4"
+      },
+      {
+        "from": "d7",
+        "to": "d9"
+      },
+      {
+        "from": "d4",
+        "to": "d8"
+      },
+      {
+        "from": "e6",
+        "to": "e5"
+      },
+      {
+        "from": "c3",
+        "to": "c4"
+      },
+      {
+        "from": "g3",
+        "to": "g5"
+      },
+      {
+        "from": "b2",
+        "to": "b1"
+      },
+      {
+        "from": "f1",
+        "to": "f6"
+      },
+      {
+        "from": "b3",
+        "to": "b2"
+      },
+      {
+        "from": "g5",
+        "to": "g3"
+      },
+      {
+        "from": "c4",
+        "to": "c5"
+      },
+      {
+        "from": "e5",
+        "to": "e4"
+      },
+      {
+        "from": "e3",
+        "to": "e4"
+      },
+      {
+        "from": "c6",
+        "to": "c5"
+      },
+      {
+        "from": "b1",
+        "to": "c1"
+      },
+      {
+        "from": "g3",
+        "to": "c3"
+      },
+      {
+        "from": "b2",
+        "to": "c2"
+      },
+      {
+        "from": "c3",
+        "to": "c2"
+      },
+      {
+        "from": "b4",
+        "to": "c2"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "梅花谱",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-ce493fe605d7ec54e1ef",
+    "title": "适情雅趣 · 适情雅趣001黾勉同心（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3001%E9%BB%BE%E5%8B%89%E5%90%8C%E5%BF%83.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "4ka3/3RaP1n1/6R2/9/4P4/6C2/9/9/2rrp4/c4K3 w"
+    },
+    "moves": [
+      {
+        "from": "d1",
+        "to": "e1"
+      },
+      {
+        "from": "e0",
+        "to": "d0"
+      },
+      {
+        "from": "g2",
+        "to": "d2"
+      },
+      {
+        "from": "d8",
+        "to": "d2"
+      },
+      {
+        "from": "e1",
+        "to": "e0"
+      },
+      {
+        "from": "d0",
+        "to": "e0"
+      },
+      {
+        "from": "g5",
+        "to": "g0"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "f1",
+        "to": "f0"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-878155eb89639c96089a",
+    "title": "适情雅趣 · 适情雅趣002二龙绕室（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3002%E4%BA%8C%E9%BE%99%E7%BB%95%E5%AE%A4.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "3a1kb2/4a4/4b4/5NN2/9/9/9/8C/3r4c/4K1n2 w"
+    },
+    "moves": [
+      {
+        "from": "g3",
+        "to": "h1"
+      },
+      {
+        "from": "f0",
+        "to": "e0"
+      },
+      {
+        "from": "f3",
+        "to": "g1"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "g1",
+        "to": "e2"
+      },
+      {
+        "from": "f0",
+        "to": "e0"
+      },
+      {
+        "from": "e2",
+        "to": "g1"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "g1",
+        "to": "h3"
+      },
+      {
+        "from": "f0",
+        "to": "e0"
+      },
+      {
+        "from": "h3",
+        "to": "f2"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-1ba75c186ba3b240ce87",
+    "title": "适情雅趣 · 适情雅趣003龙蛇混海（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3003%E9%BE%99%E8%9B%87%E6%B7%B7%E6%B5%B7.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "C2k5/4P4/r2cb1N1b/8C/6r2/9/9/6p2/4p4/5K1R1 w"
+    },
+    "moves": [
+      {
+        "from": "h9",
+        "to": "h0"
+      },
+      {
+        "from": "e2",
+        "to": "g0"
+      },
+      {
+        "from": "h0",
+        "to": "g0"
+      },
+      {
+        "from": "i2",
+        "to": "g0"
+      },
+      {
+        "from": "i3",
+        "to": "i0"
+      },
+      {
+        "from": "g0",
+        "to": "e2"
+      },
+      {
+        "from": "g2",
+        "to": "f0"
+      },
+      {
+        "from": "e2",
+        "to": "g0"
+      },
+      {
+        "from": "f0",
+        "to": "d1"
+      },
+      {
+        "from": "g0",
+        "to": "e2"
+      },
+      {
+        "from": "d1",
+        "to": "b0"
+      },
+      {
+        "from": "a2",
+        "to": "a0"
+      },
+      {
+        "from": "b0",
+        "to": "c2"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-86d2de3d0d2908e781d7",
+    "title": "适情雅趣 · 适情雅趣004平原走马（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3004%E5%B9%B3%E5%8E%9F%E8%B5%B0%E9%A9%AC.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "3C1a1c1/9/C2kbN3/4P4/9/9/9/9/r4p3/4K4 w"
+    },
+    "moves": [
+      {
+        "from": "e3",
+        "to": "e2"
+      },
+      {
+        "from": "d2",
+        "to": "d1"
+      },
+      {
+        "from": "e2",
+        "to": "e1"
+      },
+      {
+        "from": "d1",
+        "to": "d2"
+      },
+      {
+        "from": "f2",
+        "to": "d1"
+      },
+      {
+        "from": "h0",
+        "to": "d0"
+      },
+      {
+        "from": "d1",
+        "to": "b2"
+      },
+      {
+        "from": "a8",
+        "to": "a2"
+      },
+      {
+        "from": "b2",
+        "to": "c4"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-5d1c5d620dee7b36ee5e",
+    "title": "适情雅趣 · 适情雅趣005吐胆倾心（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3005%E5%90%90%E8%83%86%E5%80%BE%E5%BF%83.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "3a1k3/3P5/2r2a3/6N1n/9/6R2/9/4C4/4r4/5K3 w"
+    },
+    "moves": [
+      {
+        "from": "g3",
+        "to": "e2"
+      },
+      {
+        "from": "c2",
+        "to": "e2"
+      },
+      {
+        "from": "g5",
+        "to": "g0"
+      },
+      {
+        "from": "f0",
+        "to": "f1"
+      },
+      {
+        "from": "d1",
+        "to": "e1"
+      },
+      {
+        "from": "d0",
+        "to": "e1"
+      },
+      {
+        "from": "e7",
+        "to": "f7"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-8f6c5946967dd6afd501",
+    "title": "适情雅趣 · 适情雅趣006变起萧墙（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3006%E5%8F%98%E8%B5%B7%E8%90%A7%E5%A2%99.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "9/n1rk5/1R1ab4/3N5/9/1C7/9/3n1p3/9/5K3 w"
+    },
+    "moves": [
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "d1",
+        "to": "e1"
+      },
+      {
+        "from": "d2",
+        "to": "d1"
+      },
+      {
+        "from": "e1",
+        "to": "e0"
+      },
+      {
+        "from": "d3",
+        "to": "f2"
+      },
+      {
+        "from": "e0",
+        "to": "f0"
+      },
+      {
+        "from": "b5",
+        "to": "f5"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-34bf60b152b92b98b2e0",
+    "title": "适情雅趣 · 适情雅趣007入穴取虎（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3007%E5%85%A5%E7%A9%B4%E5%8F%96%E8%99%8E.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "3k1a3/9/3a5/3rRN2C/9/9/9/6n2/3p1r3/4K4 w"
+    },
+    "moves": [
+      {
+        "from": "e3",
+        "to": "e0"
+      },
+      {
+        "from": "d0",
+        "to": "d1"
+      },
+      {
+        "from": "e0",
+        "to": "d0"
+      },
+      {
+        "from": "d1",
+        "to": "d0"
+      },
+      {
+        "from": "i3",
+        "to": "d3"
+      },
+      {
+        "from": "d2",
+        "to": "e1"
+      },
+      {
+        "from": "f3",
+        "to": "d2"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-3ea2d48a0ca4ee4d1efa",
+    "title": "适情雅趣 · 适情雅趣008赤心报国（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3008%E8%B5%A4%E5%BF%83%E6%8A%A5%E5%9B%BD.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "3k1aP2/8C/5a3/4R1N2/9/9/9/6n2/3r1p3/4K4 w"
+    },
+    "moves": [
+      {
+        "from": "e3",
+        "to": "e0"
+      },
+      {
+        "from": "d0",
+        "to": "d1"
+      },
+      {
+        "from": "g3",
+        "to": "f1"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "e0",
+        "to": "e1"
+      },
+      {
+        "from": "f2",
+        "to": "e1"
+      },
+      {
+        "from": "f1",
+        "to": "e3"
+      },
+      {
+        "from": "d1",
+        "to": "d0"
+      },
+      {
+        "from": "i1",
+        "to": "i0"
+      },
+      {
+        "from": "e1",
+        "to": "f0"
+      },
+      {
+        "from": "g0",
+        "to": "f0"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-c8d197b60638d3cea121",
+    "title": "适情雅趣 · 适情雅趣009长鲸授首（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3009%E9%95%BF%E9%B2%B8%E6%8E%88%E9%A6%96.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "5a1C1/3ka4/4b4/7N1/1Rb6/9/9/5n3/2r1p4/c4K3 w"
+    },
+    "moves": [
+      {
+        "from": "b4",
+        "to": "b1"
+      },
+      {
+        "from": "d1",
+        "to": "d2"
+      },
+      {
+        "from": "b1",
+        "to": "b2"
+      },
+      {
+        "from": "d2",
+        "to": "d1"
+      },
+      {
+        "from": "h0",
+        "to": "h1"
+      },
+      {
+        "from": "e1",
+        "to": "f2"
+      },
+      {
+        "from": "h3",
+        "to": "g1"
+      },
+      {
+        "from": "f0",
+        "to": "e1"
+      },
+      {
+        "from": "b2",
+        "to": "d2"
+      },
+      {
+        "from": "d1",
+        "to": "d2"
+      },
+      {
+        "from": "g1",
+        "to": "f3"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  },
+  {
+    "schema": "xiangqi-study/v1",
+    "id": "ancient-4f3b0dff03c6adb40a5e",
+    "title": "适情雅趣 · 适情雅趣010力倾敌国（红先胜）",
+    "category": [
+      "古谱",
+      "残局"
+    ],
+    "players": {
+      "red": "红方",
+      "black": "黑方"
+    },
+    "result": "红胜",
+    "source": {
+      "name": "象棋鱼 XQF 古谱（适情雅趣）",
+      "url": "https://github.com/zfdang/chinese-chess-fish-android/blob/c89b333dc9999742c772ff43bcb1c16d8a290853/app/src/main/assets/XQF/2.%E4%B8%AD%E5%9B%BD%E8%B1%A1%E6%A3%8B%E5%A4%A7%E8%BE%9E%E5%85%B8-6655%E5%B1%80/4%E3%80%81%E5%8F%A4%E8%B0%B1/%E6%AE%8B%E5%B1%80/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3/%E9%80%82%E6%83%85%E9%9B%85%E8%B6%A3010%E5%8A%9B%E5%80%BE%E6%95%8C%E5%9B%BD.XQF",
+      "rights": "MIT License；XQF 数据来自 zfdang/chinese-chess-fish-android 固定提交。见 data/ATTRIBUTION.md 和 data/licenses/chinese-chess-fish-MIT.txt"
+    },
+    "initialPosition": {
+      "fen": "4ka3/2R1aR3/3cb4/9/3N5/9/9/C3C4/3p1pnr1/4K4 w"
+    },
+    "moves": [
+      {
+        "from": "c1",
+        "to": "c0"
+      },
+      {
+        "from": "d2",
+        "to": "d0"
+      },
+      {
+        "from": "c0",
+        "to": "d0"
+      },
+      {
+        "from": "e0",
+        "to": "d0"
+      },
+      {
+        "from": "f1",
+        "to": "f0"
+      },
+      {
+        "from": "d0",
+        "to": "d1"
+      },
+      {
+        "from": "a7",
+        "to": "d7"
+      },
+      {
+        "from": "e1",
+        "to": "d2"
+      },
+      {
+        "from": "f0",
+        "to": "f1"
+      },
+      {
+        "from": "d1",
+        "to": "d0"
+      },
+      {
+        "from": "d4",
+        "to": "c2"
+      }
+    ],
+    "annotations": {},
+    "tags": [
+      "古谱",
+      "适情雅趣",
+      "XQF 主线"
+    ]
+  }
+]

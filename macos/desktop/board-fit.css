@@ -1,0 +1,32 @@
+/* Desktop only: fit the entire board and its controls into the viewport.
+   Keep the existing 500:550 SVG aspect ratio and all Web layouts intact. */
+body .play-board-column .board-frame {
+  width: min(100%, calc((100dvh - 200px) * .9090909));
+  min-width: 0;
+}
+body .study-board-column .board-frame {
+  width: min(100%, calc((100dvh - 175px) * .9090909));
+  min-width: 0;
+}
+@media (max-width: 1050px) {
+  body .play-board-column .board-header {
+    height: auto;
+    min-height: 42px;
+    gap: 4px;
+  }
+  body .play-board-column .board-header > div {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-bottom: 5px;
+  }
+  body .play-board-column .board-frame {
+    width: min(100%, calc((100dvh - 230px) * .9090909));
+  }
+}
+
+/* Keep the native launcher controls in the same row as Restart. */
+#desktop-jj-start, #desktop-jj-stop { white-space: nowrap; }
+body .play-actions { flex-wrap: nowrap; }
+
+/* Desktop engine resources initialize silently; genuine errors stay visible. */
+#engine-download-banner:not([data-state="error"]) { display: none !important; }

@@ -6,7 +6,7 @@ function createFakeAudio() {
   const created = { oscillators: 0, bufferSources: 0, filters: 0 };
   const frequencies = [];
   const parameter = { setValueAtTime() {}, exponentialRampToValueAtTime() {} };
-  const node = () => ({ connect() { return this; }, start() {}, stop() {}, frequency: parameter, gain: parameter });
+  const node = () => ({ connect() { return this; }, start() {}, stop() {}, frequency: parameter, gain: parameter, Q: parameter });
   return {
     state: 'running', currentTime: 1, sampleRate: 1000, destination: {}, created, frequencies,
     createOscillator() { created.oscillators += 1; return { ...node(), frequency: { setValueAtTime(value) { frequencies.push(value); }, exponentialRampToValueAtTime() {} } }; },
@@ -20,7 +20,7 @@ function createFakeAudio() {
 test('ordinary move and capture sounds use distinct synthesis paths', () => {
   const moveAudio = createFakeAudio();
   playMoveSound(moveAudio, false);
-  assert.deepEqual(moveAudio.created, { oscillators: 1, bufferSources: 0, filters: 0 });
+  assert.deepEqual(moveAudio.created, { oscillators: 2, bufferSources: 1, filters: 1 });
 
   const captureAudio = createFakeAudio();
   playMoveSound(captureAudio, true);

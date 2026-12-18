@@ -1,9 +1,14 @@
 {
   "name": "chuhe-xiangqi",
-  "version": "1.0.0",
+  "version": "1.1.0-beta",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:release": "python3 tests/test_publish_pikafish.py",
+    "test:paddi": ".runtime/paddi-onnx-venv/bin/python -m unittest discover -s tests -p test_paddi_preprocess.py",
+    "test:server": "python3 -m unittest tests/test_app_server.py",
+    "import:ancient": "node scripts/import-ancient-games.mjs",
+    "test:jj-bridge-integration": "swift build --package-path macos/JJBridge && JJ_BRIDGE_INTEGRATION=1 node --test tests/jj-bridge.integration.test.js"
   }
 }

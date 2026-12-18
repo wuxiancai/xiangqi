@@ -20,11 +20,11 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="楚河首页"><span class="brand-mark">棋</span><span><strong>楚河</strong><small>象棋学习与对弈</small></span></a>
       <nav class="main-nav" aria-label="主导航">
-        <button class="nav-button active" data-view="study">棋谱学习</button>
-        <button class="nav-button" data-view="play">开始对弈</button>
+        <button class="nav-button" data-view="study">棋谱学习</button>
+        <button class="nav-button active" data-view="play">开始对弈</button>
       </nav>
       <button id="pwa-install-button" class="quiet-button pwa-install-button" type="button" hidden>安装应用</button>
-      <div id="study-header-actions" class="study-header-actions">
+      <div id="study-header-actions" class="study-header-actions" hidden>
         <div class="study-header-copy"><h1>从一着棋，读懂整盘棋！</h1></div>
         <div class="import-actions"><label class="import-button">导入棋谱<input id="import-file" type="file" accept=".json,.txt,.md,.pgn,.iccs,.fen,.cpx,.xqf,.cbl,.doc,.docx,.pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,application/json,text/plain,text/markdown,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" hidden></label><label class="import-button secondary-import">导入文件夹<input id="import-folder" type="file" webkitdirectory directory multiple accept=".xqf,.cbl" hidden></label><p id="folder-import-status" class="folder-import-status" role="status" aria-live="polite" hidden></p></div>
       </div>
@@ -45,14 +45,15 @@
     </aside>
 
     <main>
-      <section id="study-view" class="view active">
+      <section id="study-view" class="view">
         <div class="study-layout">
           <aside class="library-panel panel">
             <div class="panel-title"><div><h2>棋谱库</h2><span id="library-count" class="muted">0盘</span></div><button id="export-button" class="icon-button" aria-label="导出本机数据" title="导出本机数据">↥</button></div>
             <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="搜索棋谱、棋手、来源棋谱集"></label>
             <div class="filter-list" id="category-filters" aria-label="棋谱分类"></div>
             <div id="game-list" class="game-list"></div>
-            <div id="empty-library" class="empty-state"><span class="empty-icon">棋</span><strong>棋谱库还空着</strong><p>内置棋谱将在来源与授权核实后加入。你可以导入符合规范的 JSON 棋谱开始学习。</p></div>
+            <div id="library-loading" class="empty-state"><span class="empty-icon">棋</span><strong>正在加载棋谱…</strong><p>正在读取内置棋谱与本机导入记录，请稍候。</p></div>
+            <div id="empty-library" class="empty-state" hidden><span class="empty-icon">棋</span><strong>棋谱库还空着</strong><p>内置棋谱将在来源与授权核实后加入。你可以导入符合规范的 JSON 棋谱开始学习。</p></div>
             <p class="source-note">支持 JSON、XQF/CBL、TXT、MD、PGN、ICCS、FEN、DOCX、PDF 和图片 · 单文件最大 500 MiB</p>
           </aside>
 
@@ -75,12 +76,12 @@
         </div>
       </section>
 
-      <section id="play-view" class="view">
+      <section id="play-view" class="view active">
         <div class="play-layout">
           <section class="play-board-column panel">
-            <div class="board-header"><div><span class="live-dot"></span><span id="play-status">红方走棋</span><span id="red-evaluation" class="red-evaluation" aria-live="polite">红方 — · 胜率 — 和 — 负 —</span><span id="engine-strength" class="engine-strength" title="Pikafish 满强度表示引擎未启用限强；层数和线程数描述当前搜索配置，不是人类等级分。">AI 棋力：引擎未就绪。</span></div><button id="play-flip" class="text-button">翻转棋盘</button></div>
+            <div class="board-header"><div><span class="live-dot"></span><span id="play-status">红方走棋</span><span id="engine-strength" class="engine-strength" title="Pikafish 满强度表示引擎未启用限强；层数和线程数描述当前搜索配置，不是人类等级分。">AI 棋力：引擎未就绪。</span></div><button id="play-flip" class="text-button">翻转棋盘</button></div>
             <div class="board-frame"><svg id="play-board" class="chessboard" viewBox="0 0 500 550" role="grid" aria-label="对弈棋盘"></svg><div id="checkmate-overlay" class="checkmate-overlay" role="status" aria-live="assertive" hidden><div class="checkmate-burst" aria-hidden="true">✦</div><strong>绝杀</strong><span id="checkmate-winner">红方获胜</span></div></div>
-            <div class="play-actions"><button id="undo-button" class="secondary-button">悔棋</button><button id="restart-button" class="secondary-button">重新开始</button><button id="ai-vs-ai-toggle" class="secondary-button" type="button" hidden>继续 AI 对弈</button></div>
+            <div class="play-actions"><button id="undo-button" class="secondary-button">悔棋</button><button id="restart-button" class="secondary-button">重新开始</button><button id="jj-continue" class="secondary-button" type="button" aria-describedby="jj-bridge-detail" disabled>继续</button><button id="ai-vs-ai-toggle" class="secondary-button" type="button" hidden>继续 AI 对弈</button></div>
           </section>
           <aside class="game-sidebar">
             <section class="panel history-panel"><div class="panel-title"><div><h2>本局棋谱</h2><span id="turn-label" class="muted">轮到红方</span></div><button id="save-record-open" class="save-record-button" type="button">保存棋谱</button></div><div id="play-history" class="play-history"><span class="move-empty">棋局尚未开始</span></div></section>
@@ -89,14 +90,14 @@
       </section>
     </main>
 
-    <footer><span>楚河 v1.0 · 棋盘与棋规运行在你的浏览器中</span><span>Powerd by · 无为  Copyright2026</span><span id="storage-status">本地保存</span></footer>
+    <footer><span>楚河 Beta v1.1.0 · 棋盘与棋规运行在你的浏览器中</span><span>Powerd by · 无为  Copyright2026</span><span id="storage-status">本地保存</span></footer>
   </div>
 
-  <dialog id="settings-dialog" class="settings-dialog"><form method="dialog"><div class="dialog-heading"><div><p class="eyebrow">PREFERENCES</p><h2>设置</h2></div><button class="icon-button" value="cancel" aria-label="关闭">×</button></div><p class="settings-warning">API 密钥仅保存在此浏览器本地。浏览器直连供应商会暴露密钥，并受其跨域策略限制。请勿在公用设备保存密钥。</p><label class="field-label">兼容接口地址<input id="api-url" type="url" placeholder="https://api.example.com/v1"></label><label class="field-label">模型名称<input id="api-model" type="text" placeholder="模型名称"></label><label class="field-label">API 密钥<input id="api-key" type="password" autocomplete="off" placeholder="sk-…"></label><div class="dialog-actions"><button id="clear-key" class="text-button" type="button">清除本机密钥</button><button id="clear-data" class="text-button" type="button">清除本机数据</button><button id="save-settings" class="primary-button" value="default">保存设置</button></div></form></dialog>
+  <dialog id="settings-dialog" class="settings-dialog"><form method="dialog"><div class="dialog-heading"><div><p class="eyebrow">PREFERENCES</p><h2>设置</h2></div><button class="icon-button" value="cancel" aria-label="关闭">×</button></div><p class="settings-warning">API 密钥仅保存在此浏览器本地。浏览器直连供应商会暴露密钥，并受其跨域策略限制。请勿在公用设备保存密钥。</p><label class="field-label">兼容接口地址<input id="api-url" type="url" placeholder="https://api.example.com/v1"></label><label class="field-label">模型名称<input id="api-model" type="text" placeholder="模型名称"></label><label class="field-label">API 密钥<input id="api-key" type="password" autocomplete="off" placeholder="sk-…"></label><fieldset class="jj-settings"><legend>JJ 本机联动</legend><div class="jj-bridge-controls"><label class="jj-bridge-field">端口<input id="jj-bridge-port" type="number" min="1024" max="65535" step="1" value="8765" inputmode="numeric"></label><button id="jj-bridge-connect" class="secondary-button" type="button">自动连接</button><button id="jj-bridge-disconnect" class="text-button" type="button" hidden>断开</button></div></fieldset><div class="dialog-actions"><button id="clear-key" class="text-button" type="button">清除本机密钥</button><button id="clear-data" class="text-button" type="button">清除本机数据</button><button id="save-settings" class="primary-button" value="default">保存设置</button></div></form></dialog>
   <dialog id="import-dialog" class="settings-dialog import-dialog"><form method="dialog"><div class="dialog-heading"><div><p class="eyebrow">REVIEW IMPORT</p><h2>检查并转换棋谱</h2></div><button class="icon-button" value="cancel" aria-label="关闭">×</button></div><p id="import-status" class="settings-warning">检查识别出的棋谱文本；图片和扫描版 PDF 的 OCR 可能需要修正。</p><label class="field-label">棋谱名称<input id="import-title" type="text" maxlength="120"></label><label class="field-label">识别文本（可编辑）<textarea id="import-text" rows="12" spellcheck="false"></textarea></label><p class="import-privacy">文档内容仅在本机浏览器提取和识别，不会上传。首次使用 PDF/OCR 需联网加载解析组件。</p><div class="dialog-actions"><button class="text-button" value="cancel">取消</button><button id="convert-import" class="primary-button" type="button">校验并导入</button></div></form></dialog>
   <dialog id="save-record-dialog" class="settings-dialog"><form method="dialog"><div class="dialog-heading"><div><p class="eyebrow">SAVE GAME</p><h2>保存棋谱</h2></div><button class="icon-button" value="cancel" aria-label="关闭">×</button></div><p id="save-record-status" class="settings-warning">棋谱夹是应用棋谱库中的分类，可选择已有棋谱夹或新建一个。</p><label class="field-label">棋谱库文件夹<select id="save-record-folder"></select></label><label id="save-record-new-folder-wrap" class="field-label" hidden>新文件夹名称<input id="save-record-new-folder" type="text" maxlength="50" placeholder="例如：经典残局"></label><label class="field-label">棋谱名称<input id="save-record-title" type="text" maxlength="120" placeholder="例如：周末对局"></label><div class="dialog-actions"><button class="text-button" value="cancel">取消</button><button id="save-record-confirm" class="primary-button" type="button">保存到棋谱库</button></div></form></dialog>
   <dialog id="pwa-install-help" class="settings-dialog"><form method="dialog"><div class="dialog-heading"><div><p class="eyebrow">INSTALL APP</p><h2>添加楚河到主屏幕</h2></div><button class="icon-button" value="cancel" aria-label="关闭">×</button></div><p class="settings-warning">添加后可从手机桌面直接打开。棋谱与设置仍保存在此设备的浏览器中。</p><ol class="pwa-install-steps"><li><strong>iPhone / iPad：</strong>在 Safari 点“分享”按钮，再选择“添加到主屏幕”。</li><li><strong>Android：</strong>在 Chrome 菜单中选择“安装应用”或“添加到主屏幕”。</li></ol><div class="dialog-actions"><button class="primary-button" value="cancel">知道了</button></div></form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/app.js?v=ui-analysis-row-2"></script>
 </body>
 </html>

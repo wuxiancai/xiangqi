@@ -147,7 +147,6 @@ button:active,.import-button:active{transform:translateY(1px)}
 .play-board-column{padding:18px 22px 20px;background:linear-gradient(145deg,#fffdf8,#f8f5ec);border-color:#e5dece;box-shadow:0 18px 48px rgba(56,48,32,.09)}
 .play-board-column .board-header{height:42px;font-size:13px}
 .play-board-column .board-header>div{min-width:0;gap:10px}
-.red-evaluation{color:#9e382b;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .engine-strength{color:#63736a;font-size:9px;font-variant-numeric:tabular-nums;white-space:nowrap;border-left:1px solid #d9dfd8;padding-left:8px;cursor:help}
 .save-record-button{flex:none;min-height:32px;padding:0 10px;border:1px solid #cbd9cd;border-radius:8px;background:#f4f8f2;color:#35614a;font-size:11px;white-space:nowrap}.save-record-button:hover{border-color:#8eaf96;background:#eaf3e9}.folder-picker-button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#425548;font-size:12px}.folder-picker-button:disabled{cursor:not-allowed;opacity:.6}.record-folder-name{margin:8px 0 14px;color:#69776c;font-size:11px;overflow-wrap:anywhere}
 .play-board-column .board-frame{width:min(100%,660px);padding:10px;border-radius:14px;box-shadow:0 18px 38px rgba(64,47,18,.15),inset 0 0 0 1px #99713e44}
@@ -157,12 +156,11 @@ button:active,.import-button:active{transform:translateY(1px)}
 .engine-badge{border:1px solid #c7dacd;border-radius:99px;background:#e8f2e9;color:#28644e;padding:4px 8px;font-size:9px;font-weight:700;letter-spacing:.08em}
 .engine-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:7px;margin-top:15px;align-items:stretch}
 .engine-toolbar button{min-width:0;min-height:42px;padding:0 7px;border-radius:9px;font-size:11px;white-space:nowrap}
-.engine-lines{display:grid;gap:11px;margin-top:12px}.engine-side-analysis+.engine-side-analysis{padding-top:10px;border-top:1px solid #e3e9e2}.engine-side-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}.engine-side-heading strong{font-size:11px}.engine-side-heading small,.engine-side-status{font-size:9px;color:#849087}.engine-side-analysis.red .engine-side-heading strong{color:#a64031}.engine-side-analysis.black .engine-side-heading strong{color:#39433d}.engine-side-status{margin:0 0 5px}.engine-side-lines{display:grid;gap:5px}
+.engine-lines{display:grid;gap:11px;margin-top:12px}.engine-lines:empty{display:none}.engine-side-status{font-size:9px;color:#849087}.engine-side-status{margin:0 0 5px}.engine-side-lines{display:grid;gap:5px}
 .engine-line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:9px;width:100%;min-height:40px;padding:7px 10px;text-align:left;background:#fff;border:1px solid #e6ece5;border-radius:8px;color:#34453a}
 .engine-line:hover{border-color:#9fbea7;background:#f7fbf7}
 .engine-line.historical{background:#f7f7f3;cursor:default;opacity:.82}
 .engine-line strong{font-size:12px}.engine-line span,.engine-line small{font-size:10px;color:#758078}.engine-line small{white-space:nowrap}
-.engine-footnote{margin:11px 0 0;color:#8a938b;font-size:10px;line-height:1.6}
 .engine-depth{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;margin:0;color:#68766d;font-size:10px;min-width:0}
 .engine-depth select{width:100%;min-width:0;height:42px;border:1px solid #e2e8e1;border-radius:8px;background:#fff;padding:0 5px;color:#3d4a40;font-size:10px}
 .engine-game-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
@@ -273,3 +271,28 @@ button:disabled{cursor:not-allowed;opacity:.48;transform:none;box-shadow:none}
 @keyframes engine-download-sweep{0%{transform:translateX(-110%)}100%{transform:translateX(270%)}}
 @media(max-width:480px){.engine-download-banner{grid-template-columns:36px minmax(0,1fr) 32px;gap:9px;padding:12px}.engine-download-mark{width:36px;height:36px;font-size:19px}.engine-download-copy strong{font-size:12px}.engine-download-copy>span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.engine-download-track>span{transition:none}.engine-download-track>span.indeterminate{animation:none;width:100%;opacity:.55}}
+
+.jj-bridge-panel{padding:16px 18px;border-color:#d9dfd5;background:linear-gradient(150deg,#fffdf8,#f6f6ef)}
+.jj-bridge-panel .muted{max-width:220px;line-height:1.45;overflow-wrap:anywhere}
+.jj-bridge-panel[data-state="ready"] #jj-bridge-status{color:#28644e}
+.jj-bridge-panel[data-state="error"] #jj-bridge-status{color:#a24637}
+.jj-bridge-controls{display:grid;grid-template-columns:minmax(74px,.72fr) minmax(0,1.45fr) auto;align-items:end;gap:7px;margin-top:13px}
+.jj-bridge-field{display:grid;min-width:0;gap:5px;color:#68766d;font-size:9px}
+.jj-bridge-field input{width:100%;min-width:0;height:38px;border:1px solid #e2e5dc;border-radius:8px;background:#fff;padding:0 8px;color:#3d4a40;font-size:10px}
+.jj-bridge-controls .secondary-button{min-height:38px;padding:0 11px;white-space:nowrap}
+.jj-bridge-controls .text-button{grid-column:3;min-height:30px;padding:0 7px;font-size:10px;white-space:nowrap}
+.jj-bridge-controls .text-button[hidden]{display:none}
+.jj-bridge-new-game-controls{display:grid;gap:7px;margin-top:10px}
+
+.jj-new-game-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jj-new-game-actions .secondary-button{min-height:42px;padding:0 12px;white-space:nowrap}
+.jj-new-game-actions .secondary-button:disabled{cursor:wait;opacity:.62}
+.jj-bridge-detail{margin:10px 0 0;color:#858d84;font-size:9px;line-height:1.55;overflow-wrap:anywhere}
+@media(max-width:720px){.jj-bridge-panel{padding:14px}.jj-bridge-controls{grid-template-columns:minmax(78px,.65fr) minmax(0,1.35fr)}.jj-bridge-controls .secondary-button{grid-column:1/-1;min-height:44px}.jj-bridge-controls .text-button{grid-column:1/-1;min-height:40px}.jj-bridge-field input{height:44px;font-size:16px}.jj-new-game-actions .secondary-button{min-height:48px;font-size:14px}.jj-bridge-detail{font-size:10px}}
+
+.inline-panel-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#pikafish-upgrade{min-height:28px;padding:0 9px;font-size:11px}
+.jj-settings{margin-top:14px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.jj-settings .jj-bridge-controls{margin-top:0}
+
+.jj-bridge-panel[data-state="ready"] #jj-bridge-detail{display:none}

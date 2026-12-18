@@ -7,9 +7,12 @@ import { playCaptureSpeech, playCheckSound, playMoveSound, playTacticSpeech } fr
 import { convertTextToRecord, extractText, findExistingImportedRecord, importXqfFolderFiles, MAX_IMPORT_SIZE, normalizeLegacyImportedRecord } from './importer.js';
 import { parseXqf, xqfMovesAsText } from './xqf.js';
 import { cblMovesAsText, parseCbl } from './cbl.js';
-import { engineMoveToICCS, formatRedEvaluation, getPikafishResourceConfig, PikafishEngine } from '../engine/pikafish/engine.js?v=game-history-repetition-1';
+import { engineMoveToICCS, getPikafishResourceConfig, PikafishEngine } from '../engine/pikafish/engine.js?v=verified-upgrade-1';
 import { checkMobileAppUpdate } from './mobile-updater.js?v=1';
 import { setupPwaInstall } from './pwa.js?v=1';
+import { JJBridgeClient } from './jj-bridge-client.js?v=6';
+import { JJGameAdapter } from './jj-game-adapter.js?v=7';
+import { createJJSessionRecord } from './jj-session-record.js';
 
 const categories = ['古谱', '现代对局', '开局', '中局', '残局'];
 const sourceCategoryRoots = {
@@ -21,14 +24,39 @@ const sourceCategoryRoots = {
 };
 const labels = { K: '帥', A: '仕', E: '相', R: '車', H: '馬', C: '炮', P: '兵', k: '將', a: '士', e: '象', r: '車', h: '馬', c: '炮', p: '卒' };
 const names = { red: '红方', black: '黑方' };
+const JJ_BRIDGE_RESUME_KEY = 'chuhe.jj-bridge.resume.v1';
 const $ = (selector) => document.querySelector(selector);
+let jjBridgePairingToken = '';
+let jjBridgeConnectPromise = null;
+let jjNewGameRunning = false;
+let jjRecheck = null;
+let jjRematchCheckRunning = false;
+let jjAiGeneration = 0;
+let jjAiController = null;
+let jjAutoConnectRunning = false;
+let jjAutoReconnectEnabled = false;
+let jjReconnectTimer = null;
+let jjReconnectAttempts = 0;
+let jjLastAdapterFault = '';
+let jjBridgeTabLockHeld = false;
+let jjBridgeTabLockPromise = null;
+let jjBridgeTabLockRelease = null;
+let jjBridgeLockWaitTimer = null;
+let jjBridgeControlChannel = null;
+const startupParamsForBridge = new URLSearchParams(location.search);
+const jjLaunchNonce = startupParamsForBridge.get('launch') ?? '';
+const jjReadOnlyMode = startupParamsForBridge.get('jjReadOnly') === '1';
+const jjAutoConnectRequested = startupParamsForBridge.get('jjAutoConnect') === '1';
+let jjEngineStarting = jjAutoConnectRequested;
 const state = {
-  view: 'study', records: [], builtinRecords: [], currentRecord: null, studyPly: 0, studyFlipped: false, selectedCategory: '', selectedSourcePath: [], query: '', timer: null,
+  view: 'play', records: [], builtinRecords: [], recordsLoading: true, currentRecord: null, studyPly: 0, studyFlipped: false, selectedCategory: '', selectedSourcePath: [], query: '', timer: null,
   expandedRecordGroups: new Set(), board: initialBoard(), side: RED, history: [], playFlipped: false, gameOver: false, adjudication: null, settings: {}, aiBusy: false,
   pikafish: null, engineAnalyses: { red: null, black: null }, engineAnalysisTask: null, engineAnalysisTarget: null,
   aiVsAiRunning: false, aiMoveTimer: null, repetitionPending: null,
+  jjBridge: null, jjBridgeSnapshot: null, jjBridgeMapping: null, jjGameAdapter: null,
 };
 let moveAudio;
+let audioUnlockHintShown = false;
 let checkmateAnimationTimer;
 let engineDownloadBannerTimer;
 let engineDownloadHideTimer;
@@ -414,7 +442,11 @@ function libraryEntries() {
 
 function renderLibrary() {
   const scopeRecords = filteredRecords();
-  $('#library-count').textContent = scopeRecords.length === state.records.length ? `${state.records.length} 盘` : `${scopeRecords.length} / ${state.records.length} 盘`;
+  const loading = state.recordsLoading && state.records.length === 0;
+  $('#library-count').textContent = loading
+    ? '加载中…'
+    : scopeRecords.length === state.records.length ? `${state.records.length} 盘` : `${scopeRecords.length} / ${state.records.length} 盘`;
+  $('#library-loading').hidden = !loading;
   const filters = $('#category-filters'); filters.replaceChildren();
   const addCaption = (text) => { const caption = document.createElement('span'); caption.className = 'filter-caption'; caption.textContent = text; filters.append(caption); };
   const addFilter = ({ label, count, active = false, title = label, onClick }) => {
@@ -441,7 +473,7 @@ function renderLibrary() {
   }
   const list = $('#game-list'); list.replaceChildren();
   const entries = libraryEntries();
-  $('#empty-library').hidden = state.records.length > 0;
+  $('#empty-library').hidden = loading || state.records.length > 0;
   const renderRecord = (record, parent = list) => {
     const card = document.createElement('div'); card.className = `game-card${state.currentRecord?.id === record.id ? ' active' : ''}`;
     const select = document.createElement('button'); select.className = 'game-select';
@@ -545,6 +577,8 @@ async function refreshRecords() {
     state.records = [];
     $('#storage-status').textContent = '本地存储不可用';
     toast(error.message);
+  } finally {
+    state.recordsLoading = false;
   }
   renderLibrary();
 }
@@ -723,6 +757,17 @@ function openSaveRecordDialog() {
 }
 
 function createCurrentGameRecord(title, folder) {
+  const jjMapping = state.jjGameAdapter?.ready ? state.jjGameAdapter.mapping : null;
+  if (jjMapping) {
+    const outcome = state.adjudication ?? gameStatus(state.board, state.side);
+    const result = state.gameOver
+      ? (outcome.winner === RED ? '红胜' : outcome.winner === BLACK ? '黑胜' : '和棋')
+      : '未完';
+    return {
+      ...createJJSessionRecord({ history: state.history, mapping: jjMapping, result, title }),
+      folder,
+    };
+  }
   const mode = $('#mode-select').value;
   const userSide = $('#side-select').value;
   const players = mode === 'ai'
@@ -796,11 +841,6 @@ function renderPlayBoard() {
   $('#play-status').textContent = state.repetitionPending && !state.gameOver
     ? state.repetitionPending.reason
     : $('#turn-label').textContent;
-  const currentAnalysis = state.engineAnalyses[state.side];
-  const currentLine = currentAnalysis?.position === positionKey(state.board, state.side)
-    ? currentAnalysis.lines.find((line) => line.multipv === 1) ?? null
-    : null;
-  $('#red-evaluation').textContent = formatRedEvaluation(currentLine, currentAnalysis?.side ?? state.side);
   const strength = $('#engine-strength');
   const configuredSearch = getPikafishSearchConfig($('#pikafish-depth')?.value ?? '16');
   const { threads: configuredThreads, hashMb: configuredHash } = getPikafishResourceConfig(globalThis.navigator, state.pikafish?.version?.build_profile);
@@ -810,13 +850,15 @@ function renderPlayBoard() {
       : 'AI 棋力：Pikafish 未就绪';
     strength.title = `当前引擎配置：${configuredSearch.description}、${configuredThreads} 个 CPU 线程、${configuredHash} MiB 哈希（根据浏览器报告的内存自动配置），单主线。Pikafish 满强度表示未启用引擎限强；官方没有将该配置换算为人类等级分。实际棋力会受设备性能、用时和局面影响。`;
   }
-  $('#undo-button').disabled = !state.history.length || state.aiBusy;
-  $('#restart-button').disabled = state.aiBusy;
-  $('#mode-select').disabled = state.aiBusy;
-  $('#side-select').disabled = state.aiBusy;
+  const bridgeControlled = Boolean(state.jjGameAdapter?.ready);
+  $('#undo-button').disabled = !state.history.length || state.aiBusy || bridgeControlled;
+  $('#restart-button').disabled = state.aiBusy || bridgeControlled;
+  $('#mode-select').disabled = state.aiBusy || bridgeControlled;
+  $('#side-select').disabled = state.aiBusy || bridgeControlled;
   const aiVsAi = $('#mode-select').value === 'ai-vs-ai';
   $('#side-select').closest('.engine-game-option').hidden = aiVsAi;
-  $('#pikafish-depth').disabled = state.aiBusy;
+  // Search settings remain editable; an in-flight AI move keeps its original configuration.
+  $('#pikafish-depth').disabled = false;
   const aiVsAiToggle = $('#ai-vs-ai-toggle');
   aiVsAiToggle.hidden = !aiVsAi;
   aiVsAiToggle.disabled = state.gameOver;
@@ -824,9 +866,10 @@ function renderPlayBoard() {
   aiVsAiToggle.setAttribute('aria-pressed', String(state.aiVsAiRunning));
   renderHistory();
   renderEngineLines();
+  renderPikafishAnalyzeButton();
 }
 
-function positionKey(board, side) { return `${board.join('')}:${side}`; }
+function positionKey(board, side) { return `${board.map((piece) => piece ?? '.').join('')}:${side}`; }
 
 function consecutiveNoCaptureMoves(history) {
   let count = 0;
@@ -866,6 +909,7 @@ function renderHistory() {
 
 async function onPlaySquare(square) {
   if (state.gameOver) return;
+  if (state.jjGameAdapter?.ready) return;
   const mode = $('#mode-select').value; const userSide = $('#side-select').value;
   if (mode === 'ai-vs-ai') return;
   if (mode === 'ai' && state.side !== userSide) return;
@@ -878,8 +922,9 @@ async function onPlaySquare(square) {
   renderPlayBoard();
 }
 
-async function playMove(move) {
+async function playMove(move, { origin = 'user', deferAi = false } = {}) {
   const mover = state.side;
+  const beforeHash = positionKey(state.board, state.side);
   const captured = state.board[move.to];
   playMoveSound(moveAudio, Boolean(captured), state.side);
   if (captured) playCaptureSpeech();
@@ -887,6 +932,7 @@ async function playMove(move) {
   state.board = applyMove(state.board, move);
   state.history.push({ move, captured, previousBoard, previousSide: state.side });
   state.side = otherSide(state.side); state.selectedSquare = null;
+  const afterHash = positionKey(state.board, state.side);
   const status = gameStatus(state.board, state.side);
   if (status.inCheck) playCheckSound();
   const tacticalTargets = [...new Set(legalMoves(state.board, mover)
@@ -936,6 +982,7 @@ async function playMove(move) {
   state.gameOver = status.over || Boolean(state.adjudication);
   if (!state.gameOver && state.repetitionPending && !hadRepetitionPending) toast(state.repetitionPending.reason);
   if (!state.gameOver && quietMoveCount === 110) toast('连续未吃子已达110步，再走10步将按自然限着判和。');
+  state.jjGameAdapter?.onLocalMove({ move, mover, beforeHash, afterHash, origin });
   renderPlayBoard(); saveGame();
   if (state.gameOver) {
     state.aiVsAiRunning = false; clearTimeout(state.aiMoveTimer);
@@ -945,6 +992,7 @@ async function playMove(move) {
     toast(winner ? `${names[winner]}胜：${reason}` : `和棋：${reason}`);
     renderPlayBoard(); return;
   }
+  if (deferAi) return;
   const mode = $('#mode-select').value; const userSide = $('#side-select').value;
   if (mode === 'ai-vs-ai' && state.aiVsAiRunning) queueAiMove();
   else if (mode === 'ai' && state.side !== userSide) await scheduleAiMove();
@@ -973,6 +1021,12 @@ function toggleAiVsAi() {
 }
 
 async function scheduleAiMove() {
+  if (jjAutoConnectRequested && !state.jjGameAdapter?.ready) return;
+  const bridgeMove = Boolean(state.jjGameAdapter?.ready);
+  if (bridgeMove && (state.jjGameAdapter.autoPaused || jjNewGameRunning || jjEngineStarting
+    || state.jjGameAdapter.pendingMove || state.side !== state.jjGameAdapter.mapping.chessAISide)) return;
+  const generation = jjAiGeneration;
+  const searchPosition = positionKey(state.board, state.side);
   if (state.aiBusy || state.gameOver) return;
   const aiVsAi = $('#mode-select').value === 'ai-vs-ai';
   if (aiVsAi && !state.aiVsAiRunning) return;
@@ -981,12 +1035,19 @@ async function scheduleAiMove() {
     if (!$('#pikafish-start').disabled) void startPikafish();
     return;
   }
+  const searchConfig = getPikafishSearchConfig($('#pikafish-depth')?.value ?? '16');
+  const controller = new AbortController();
+  // Preserve explicit movetime (including 30 s). The existing watchdog now
+  // really cancels stalled linked searches, without capping ordinary play.
+  const deadlineMs = Math.max(20_000, (searchConfig.moveTime ?? 0) + 2_000);
+  const timeout = bridgeMove || !state.pikafish?.ready
+    ? setTimeout(() => controller.abort('search-deadline'), deadlineMs) : null;
+  if (bridgeMove) jjAiController = controller;
   state.aiBusy = true; renderPlayBoard();
-  const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 20000);
   let move;
   try {
     if (state.pikafish?.ready) {
-      const uciMove = await requestPikafishAnalysis({ multiPv: 1 });
+      const uciMove = await requestPikafishAnalysis({ multiPv: 1, forMove: true, signal: controller.signal, searchConfig });
       if (/^[a-i][0-9][a-i][0-9]$/.test(uciMove)) { const iccs = engineMoveToICCS(uciMove); move = { from: fromICCS(iccs.slice(0, 2)), to: fromICCS(iccs.slice(2, 4)) }; }
     } else if (!aiVsAi) {
       const result = await requestSuggestion({ board: state.board, side: state.side, moves: legalMoves(state.board, state.side), settings: state.settings, strength: 'max', signal: controller.signal });
@@ -996,13 +1057,56 @@ async function scheduleAiMove() {
     if (aiVsAi) {
       state.aiVsAiRunning = false;
     } else
-    if (state.settings.apiUrl && state.settings.apiKey && state.settings.model) {
-      move = await chooseLocalMoveAsync(state.board, state.side, 'max');
+    if ((!bridgeMove || !controller.signal.aborted) && state.settings.apiUrl && state.settings.apiKey && state.settings.model) {
+      if (bridgeMove) {
+        try { move = await chooseLocalMoveAsync(state.board, state.side, 'max', controller.signal); }
+        catch (fallbackError) { if (!controller.signal.aborted) console.warn('[AI fallback]', fallbackError); }
+      } else move = await chooseLocalMoveAsync(state.board, state.side, 'max');
     }
-  } finally { clearTimeout(timeout); }
+  } finally {
+    clearTimeout(timeout);
+    if (jjAiController === controller) jjAiController = null;
+  }
   state.aiBusy = false;
+  if (bridgeMove && (generation !== jjAiGeneration
+    || !state.jjGameAdapter?.ready || state.jjGameAdapter.autoPaused || jjNewGameRunning
+    || searchPosition !== positionKey(state.board, state.side))) {
+    renderPlayBoard();
+    state.jjGameAdapter?.scheduleNextAiMove();
+    return;
+  }
+  if (!bridgeMove && (state.jjBridge?.state === 'ready' || state.jjGameAdapter?.ready)) {
+    renderPlayBoard();
+    state.jjGameAdapter?.scheduleNextAiMove();
+    return;
+  }
+  if (controller.signal.aborted) {
+    if (bridgeMove && controller.signal.reason === 'search-deadline') {
+      state.jjGameAdapter.pauseAutoPlay();
+      renderJJAutoPause();
+      toast('落子搜索超时，此着未发送；请点“继续”重新核验棋盘。');
+    }
+    renderPlayBoard();
+    return;
+  }
   if (aiVsAi && !state.aiVsAiRunning) { renderPlayBoard(); return; }
-  if (move && legalMoves(state.board, state.side).some((candidate) => sameMove(candidate, move))) await playMove(move);
+  if (move && legalMoves(state.board, state.side).some((candidate) => sameMove(candidate, move))) {
+    if (jjReadOnlyMode) {
+      if (state.jjGameAdapter?.ready) {
+        const mover = state.side;
+        const beforeHash = positionKey(state.board, mover);
+        const afterBoard = applyMove(state.board, move);
+        const afterHash = positionKey(afterBoard, otherSide(mover));
+        state.jjGameAdapter.onLocalMove({ move, mover, beforeHash, afterHash, origin: 'ai' });
+        toast(`只读验证：AI 已计算 ${toICCS(move.from)}-${toICCS(move.to)}，未执行落子`);
+      } else {
+        toast('只读验证：AI 着法未执行，因为 JJ 棋盘尚未完成同步');
+      }
+      renderPlayBoard();
+      return;
+    }
+    await playMove(move, { origin: 'ai' });
+  }
   else {
     if (aiVsAi) state.aiVsAiRunning = false;
     renderPlayBoard(); toast('AI 未能提供合法着法');
@@ -1031,12 +1135,726 @@ function resetEngineAnalyses() {
   if (button) { button.disabled = !state.pikafish?.ready; button.textContent = '重新分析'; }
 }
 
+function cancelJJAutoSearch() {
+  jjAiGeneration += 1;
+  clearTimeout(state.aiMoveTimer);
+  state.aiMoveTimer = null;
+  jjAiController?.abort();
+  if (state.aiBusy) state.pikafish?.stop();
+}
+
+function finishJJRecheck() {
+  if (jjRecheck) clearTimeout(jjRecheck.timer);
+  jjRecheck = null;
+}
+
+function continueJJGame() {
+  const adapter = state.jjGameAdapter;
+  const gameID = adapter?.lastSnapshot?.gameID;
+  if (!adapter?.ready || !gameID || state.jjBridge?.state !== 'ready' || jjNewGameRunning
+    || jjRecheck || adapter.applyingExternal || adapter.pendingMove || state.jjBridge.pendingMove) return;
+  adapter.pauseAutoPlay();
+  cancelJJAutoSearch();
+  const timer = setTimeout(() => {
+    finishJJRecheck();
+    renderJJAutoPause();
+    $('#jj-bridge-detail').textContent = '核验超时：仍未确认当前棋盘，自动落子保持暂停。请保持 JJ 棋盘完整可见，再点“继续”。';
+  }, 20000);
+  const observedAt = state.jjBridge.latestSnapshot?.observedAt ?? adapter.lastSnapshot.observedAt;
+  jjRecheck = { gameID, observedAt, timer, accepted: false };
+  try {
+    state.jjBridge.sendBusiness('jj.recheck', { gameID });
+    renderJJAutoPause();
+  } catch (error) {
+    finishJJRecheck();
+    renderJJAutoPause();
+    $('#jj-bridge-detail').textContent = '联动操作失败，请在确认棋盘后重试。';
+  }
+}
+
+function renderJJAutoPause() {
+  const button = $('#jj-auto-pause');
+  if (!button) return;
+  const adapter = state.jjGameAdapter;
+  const ready = Boolean(adapter?.ready && state.jjBridge?.state === 'ready');
+  const draining = Boolean(adapter?.autoPaused && (adapter.pendingMove || state.jjBridge?.pendingMove));
+  button.textContent = draining ? '暂停中…' : '暂停';
+  const resume = $('#jj-continue');
+  resume.disabled = !ready || jjNewGameRunning || Boolean(jjRecheck || adapter?.applyingExternal || adapter?.pendingMove || state.jjBridge?.pendingMove);
+  resume.textContent = jjRecheck ? '核验中…' : '继续';
+  button.disabled = !ready || jjNewGameRunning || Boolean(adapter?.autoPaused);
+  button.setAttribute('aria-pressed', String(Boolean(adapter?.autoPaused)));
+  if (ready && adapter.autoPaused && !jjNewGameRunning && $('#jj-bridge-panel').dataset.state === 'ready') {
+    $('#jj-bridge-status').textContent = '已连接';
+    $('#jj-bridge-detail').textContent = jjRecheck
+      ? '正在重新识别同一局的棋盘；核验成功前不发送着法。'
+      : draining ? '已禁止发送新着法；请等待已发出的这一着完成后再接手 JJ。'
+        : '可以在 JJ 手动对弈，棋盘继续同步；点击“继续”恢复自动落子。';
+  }
+}
+
+function toggleJJAutoPause() {
+  const adapter = state.jjGameAdapter;
+  if (!adapter?.ready || jjNewGameRunning) return;
+  adapter.pauseAutoPlay();
+  cancelJJAutoSearch();
+  renderJJAutoPause();
+}
+
+function installJJBridgePanel() {
+  if ($('#jj-bridge-panel')) return;
+  const panel = document.createElement('section');
+  panel.id = 'jj-bridge-panel';
+  panel.className = 'panel jj-bridge-panel';
+  panel.innerHTML = `<div class="panel-title"><div class="inline-panel-title"><h2>JJ 本机联动</h2><span id="jj-bridge-status" class="muted" role="status" aria-live="polite">未连接</span></div><span class="engine-badge">LOCAL</span></div><div class="jj-bridge-new-game-controls"><div class="jj-new-game-actions" role="group" aria-label="选择你在 JJ 的执方"><button class="secondary-button" type="button" data-jj-new-game-side="red">红方</button><button class="secondary-button" type="button" data-jj-new-game-side="black">黑方</button><button id="jj-auto-pause" class="secondary-button" type="button" aria-pressed="false" disabled>暂停</button></div></div><p id="jj-bridge-detail" class="jj-bridge-detail">配对令牌由本机服务安全提供，无需手动输入。</p>`;
+  const newGameButtons = [...panel.querySelectorAll('[data-jj-new-game-side]')];
+  for (const button of newGameButtons) {
+    button.disabled = !jjAutoConnectRequested || !jjLaunchNonce;
+    button.title = button.disabled ? '请先通过 ./start_jj.sh 启动本机联动' : 'JJ 中已手动开始新一局后，点击你在 JJ 执的一方';
+  }
+  const enginePanel = $('#pikafish-panel');
+  if (enginePanel) enginePanel.after(panel);
+  else $('.game-sidebar').prepend(panel);
+}
+
+function loadJJBridgeResumeState() {
+  try {
+    const legacy = sessionStorage.getItem(JJ_BRIDGE_RESUME_KEY);
+    const stored = localStorage.getItem(JJ_BRIDGE_RESUME_KEY) ?? legacy;
+    const value = JSON.parse(stored ?? 'null');
+    if (value && !localStorage.getItem(JJ_BRIDGE_RESUME_KEY)) {
+      localStorage.setItem(JJ_BRIDGE_RESUME_KEY, JSON.stringify(value));
+    }
+    return value && typeof value === 'object' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveJJBridgeResumeState(value) {
+  try {
+    if (!value?.reconnectToken) {
+      localStorage.removeItem(JJ_BRIDGE_RESUME_KEY);
+      sessionStorage.removeItem(JJ_BRIDGE_RESUME_KEY);
+      return;
+    }
+    localStorage.setItem(JJ_BRIDGE_RESUME_KEY, JSON.stringify({ ...value, launchNonce: jjLaunchNonce }));
+  } catch { /* The in-memory session remains usable when storage is unavailable. */ }
+}
+
+function clearJJBridgeResumeState() {
+  try {
+    localStorage.removeItem(JJ_BRIDGE_RESUME_KEY);
+    sessionStorage.removeItem(JJ_BRIDGE_RESUME_KEY);
+  } catch { /* Ignore unavailable storage. */ }
+}
+
+function ensureJJBridgeControlChannel() {
+  if (typeof BroadcastChannel !== 'function') return;
+  try {
+    if (!jjBridgeControlChannel) {
+      jjBridgeControlChannel = new BroadcastChannel('chuhe-jj-bridge-control-v1');
+      jjBridgeControlChannel.addEventListener('message', (event) => {
+        const message = event.data;
+        if (message?.type !== 'launch-takeover'
+          || typeof message.launchNonce !== 'string'
+          || !message.launchNonce
+          || message.launchNonce === jjLaunchNonce) return;
+        jjAutoReconnectEnabled = false;
+        jjAutoConnectRunning = false;
+        if (jjReconnectTimer) clearTimeout(jjReconnectTimer);
+        jjReconnectTimer = null;
+        if (jjBridgeLockWaitTimer) clearTimeout(jjBridgeLockWaitTimer);
+        jjBridgeLockWaitTimer = null;
+        state.jjBridge?.disconnect('superseded-by-new-launch');
+        state.jjGameAdapter?.reset();
+        releaseJJBridgeTabOwnership();
+        renderJJBridgeStatus({ state: 'disconnected', text: '新一轮 JJ 联动已接管此棋盘' });
+        $('#jj-bridge-detail').textContent = '此标签页已让出联动控制权；请使用最新自动打开的 Chess 页面。';
+      });
+    }
+  } catch (error) {
+    console.warn('[JJ bridge] unable to initialize cross-tab control:', error);
+  }
+}
+
+function announceJJLaunchTakeover() {
+  ensureJJBridgeControlChannel();
+  if (!jjLaunchNonce || !jjBridgeControlChannel) return;
+  try {
+    jjBridgeControlChannel.postMessage({ type: 'launch-takeover', launchNonce: jjLaunchNonce });
+  } catch (error) {
+    console.warn('[JJ bridge] unable to announce launch takeover:', error);
+  }
+}
+
+async function acquireJJBridgeTabOwnership({ steal = false } = {}) {
+  if (jjBridgeTabLockHeld) return true;
+  if (!navigator.locks?.request) {
+    $('#jj-bridge-status').textContent = '当前浏览器不支持单页面联动锁';
+    $('#jj-bridge-detail').textContent = '为避免两个 Chess 页面争用同一重连令牌，本机联动需要支持 Web Locks 的浏览器。';
+    return false;
+  }
+  if (jjBridgeTabLockPromise) return jjBridgeTabLockPromise;
+
+  jjBridgeTabLockPromise = new Promise((resolve) => {
+    let settled = false;
+    const lockOptions = { mode: 'exclusive' };
+    if (steal) lockOptions.steal = true;
+    else lockOptions.ifAvailable = true;
+    navigator.locks.request('chuhe-jj-bridge-owner-v1', lockOptions, async (lock) => {
+      if (!lock) {
+        settled = true;
+        resolve(false);
+        return;
+      }
+      jjBridgeTabLockHeld = true;
+      settled = true;
+      resolve(true);
+      await new Promise((release) => { jjBridgeTabLockRelease = release; });
+      jjBridgeTabLockRelease = null;
+      jjBridgeTabLockHeld = false;
+    }).catch((error) => {
+      if (!settled) resolve(false);
+      console.error('[JJ bridge] unable to acquire the single-tab lock:', error);
+    });
+  }).finally(() => {
+    jjBridgeTabLockPromise = null;
+  });
+  return jjBridgeTabLockPromise;
+}
+
+window.addEventListener('pagehide', () => {
+  releaseJJBridgeTabOwnership();
+  jjBridgeControlChannel?.close();
+  jjBridgeControlChannel = null;
+});
+
+function releaseJJBridgeTabOwnership() {
+  const release = jjBridgeTabLockRelease;
+  jjBridgeTabLockRelease = null;
+  release?.();
+}
+
+function renderJJBridgeStatus(status) {
+  const panel = $('#jj-bridge-panel');
+  if (!panel) return;
+  panel.dataset.state = status.state;
+  const labels = {
+    idle: '未连接', connecting: '正在连接', pairing: '正在验证', 'awaiting-sync': '正在同步',
+    'awaiting-ready': '正在核验', ready: '已连接', paused: '已暂停',
+    disconnected: '未连接', error: '连接异常', 'owned-by-other-tab': '其他页面正在联动',
+  };
+  $('#jj-bridge-status').textContent = labels[status.state] ?? '未连接';
+  const client = state.jjBridge;
+  if (status.state !== 'ready') {
+    finishJJRecheck();
+    const wasControlling = Boolean(state.jjGameAdapter?.ready);
+    if (wasControlling) cancelJJAutoSearch();
+    state.jjGameAdapter?.reset();
+    if (wasControlling) renderPlayBoard();
+  }
+  const connect = $('#jj-bridge-connect');
+  const disconnect = $('#jj-bridge-disconnect');
+  const active = ['connecting', 'pairing', 'awaiting-sync', 'awaiting-ready', 'ready', 'paused'].includes(status.state);
+  connect.disabled = active || status.state === 'connecting' || status.state === 'owned-by-other-tab';
+  connect.textContent = client?.reconnectToken && ['disconnected', 'error'].includes(status.state) ? '重连' : '自动连接';
+  disconnect.hidden = !active;
+  if (status.state === 'ready') {
+    const mapping = state.jjBridgeMapping;
+    const snapshot = state.jjBridgeSnapshot;
+    if (mapping && snapshot) {
+      $('#jj-bridge-detail').textContent = `JJ ${mapping.jjUserSide === 'red' ? '红方' : '黑方'} · Chess ${mapping.chessUserSide === 'red' ? '红方' : '黑方'} · AI 应手将发送到 JJ`;
+    }
+  } else if (status.state === 'disconnected' || status.state === 'error') {
+    $('#jj-bridge-detail').textContent = '连接已中断；重连后会重新核对完整棋盘。';
+  }
+  renderJJAutoPause();
+}
+
+function installJJBridgeClient() {
+  if (state.jjBridge) return state.jjBridge;
+  let client;
+  try {
+    client = new JJBridgeClient({
+      resumeState: (() => {
+        const saved = loadJJBridgeResumeState();
+        return jjLaunchNonce && saved?.launchNonce !== jjLaunchNonce ? null : saved;
+      })(),
+      onResumeState: saveJJBridgeResumeState,
+    });
+  }
+  catch (error) {
+    $('#jj-bridge-status').textContent = '联动暂不可用';
+    $('#jj-bridge-connect').disabled = true;
+    return null;
+  }
+  state.jjBridge = client;
+  state.jjGameAdapter = new JJGameAdapter({
+    getGame: () => ({ board: [...state.board], side: state.side, history: state.history, gameOver: state.gameOver }),
+    getMode: () => $('#mode-select').value,
+    getUserSide: () => $('#side-select').value,
+    sendChessMove: (request) => client.sendChessMove(request),
+    applyExternalMove: async (move) => playMove(move, { origin: 'jj', deferAi: true }),
+    scheduleAiMove: () => { if (!state.gameOver) void scheduleAiMove(); },
+    adoptPosition: async ({ snapshot }) => {
+      state.board = snapshot.board.slice();
+      state.side = snapshot.sideToMove;
+      state.history = [];
+      state.gameOver = gameStatus(state.board, state.side).over;
+      state.adjudication = null;
+      state.repetitionPending = null;
+      state.selectedSquare = null;
+      renderPlayBoard();
+      saveGame();
+    },
+    onFault: (error) => {
+      jjLastAdapterFault = error.message;
+      toast(`JJ 联动已暂停：${error.message}`);
+      $('#jj-bridge-detail').textContent = `联动校验失败：请检查两端棋盘。已暂停棋步同步，但保留 WebSocket，避免反复断开和重连。请先核对两边棋盘，再手动重新同步。`;
+      renderJJBridgeStatus({ state: 'paused', text: `联动已暂停：${error.message}` });
+      console.error('[JJ bridge] adapter fault; protocol session will be paused without closing WebSocket:', error);
+      try {
+        if (client.state === 'ready') client.pause(`adapter-fault:${error.message}`);
+      } catch (pauseError) {
+        console.error('[JJ bridge] unable to pause protocol session:', pauseError);
+      }
+    },
+  });
+  let bridgeEverReady = false;
+  client.on('status', renderJJBridgeStatus);
+  client.on('paired', () => {
+    jjBridgePairingToken = '';
+    $('#jj-bridge-detail').textContent = '身份已验证，正在读取 JJ 当前完整棋盘。';
+    const port = Number($('#jj-bridge-port').value);
+    state.settings = { ...state.settings, jjBridgePort: port };
+    saveSettings(state.settings).catch(() => {});
+  });
+  client.on('ready', ({ snapshot, mapping }) => {
+    bridgeEverReady = true;
+    jjLastAdapterFault = '';
+    jjReconnectAttempts = 0;
+    if (jjReconnectTimer) clearTimeout(jjReconnectTimer);
+    jjReconnectTimer = null;
+    const previousSnapshot = state.jjBridgeSnapshot;
+    // A manually connected linked game can inherit a local preview. Stop it
+    // before scheduling the linked position; no preview is queued thereafter.
+    if (!state.jjGameAdapter.ready && state.engineAnalysisTask) state.pikafish?.stop();
+    if (jjAutoConnectRequested) {
+      $('#mode-select').value = 'ai';
+      $('#side-select').value = mapping.chessUserSide;
+      state.playFlipped = mapping.jjUserSide === 'black';
+    }
+    state.jjBridgeSnapshot = snapshot;
+    state.jjBridgeMapping = mapping;
+    renderJJBridgeStatus({ state: 'ready', text: `已同步 · JJ ${mapping.jjUserSide === 'red' ? '红方' : '黑方'}` });
+    if ((!moveAudio || moveAudio.state !== 'running') && !audioUnlockHintShown) {
+      audioUnlockHintShown = true;
+      toast('浏览器尚未启用走子音效；请在 Chess 页面点击一次，之后自动对弈即可播放声音。');
+    }
+    void state.jjGameAdapter.onReady({ snapshot, mapping, previousSnapshot }).then((result) => {
+      if (result.matched) renderPlayBoard();
+      renderJJAutoPause();
+    });
+  });
+  client.on('recheck-status', ({ gameID, reason }) => {
+    if (!jjRecheck || jjRecheck.gameID !== gameID) return;
+    if (reason === 'checking') jjRecheck.accepted = true;
+    else {
+      finishJJRecheck();
+      renderJJAutoPause();
+      $('#jj-bridge-detail').textContent = '当前联动正在处理其他操作，请稍后再点“继续”。';
+    }
+  });
+  client.on('snapshot', ({ snapshot, mapping }) => {
+    bridgeEverReady = true;
+    state.jjBridgeSnapshot = snapshot;
+    state.jjBridgeMapping = mapping;
+    renderJJBridgeStatus({ state: 'ready', text: `已同步 · ${snapshot.gameID}` });
+    const check = jjRecheck;
+    void state.jjGameAdapter.onSnapshot({ snapshot, mapping }).then(() => {
+      if (check?.accepted && jjRecheck === check && check.gameID === snapshot.gameID
+        && snapshot.observedAt > check.observedAt && !jjNewGameRunning) {
+        finishJJRecheck();
+        if (state.jjGameAdapter.resumeAutoPlay()) {
+          renderJJBridgeStatus({ state: 'ready', text: '已核验当前棋盘，继续本局' });
+        }
+      }
+      renderJJAutoPause();
+    });
+  });
+  client.on('move-accepted', () => {
+    $('#jj-bridge-detail').textContent = 'AI 着法已提交，等待 JJ 棋盘确认。';
+    renderJJAutoPause();
+  });
+  client.on('move-confirmed', () => {
+    if (state.jjBridgeMapping) renderJJBridgeStatus({ state: 'ready', text: `已同步 · JJ ${state.jjBridgeMapping.jjUserSide === 'red' ? '红方' : '黑方'}` });
+  });
+  client.on('move-interrupted', () => toast('JJ 联动着法未完成，已暂停自动走子'));
+  client.on('paused', ({ reason }) => {
+    if (!jjLastAdapterFault) jjLastAdapterFault = reason;
+    renderJJBridgeStatus({ state: 'paused', text: `联动会话已暂停：${reason}` });
+    $('#jj-bridge-detail').textContent = '会话已暂停；请先核对两端棋盘，再从设置重新连接。';
+  });
+  client.on('error', () => {
+    toast('JJ 联动连接异常，请检查设置。');
+    if (jjAutoReconnectEnabled) scheduleJJBridgeReconnect();
+  });
+  client.on('socket-closed', ({ reason }) => {
+    if (bridgeEverReady) {
+      renderJJBridgeStatus({ state: 'disconnected', text: '此前已配对并完成棋盘同步；当前连接中断，正在恢复' });
+      $('#jj-bridge-detail').textContent = '联动连接中断，正在恢复已配对会话。';
+    } else {
+      $('#jj-bridge-detail').textContent = '配对尚未完成，正在重试。';
+    }
+    if (reason !== 'user-disconnect' && jjAutoReconnectEnabled) scheduleJJBridgeReconnect();
+  });
+  client.on('socket-error', () => {
+    $('#jj-bridge-detail').textContent = '联动通信中断，正在等待连接恢复。';
+  });
+  if (client.reconnectToken) {
+    renderJJBridgeStatus({ state: 'disconnected', text: '可恢复上次联动会话' });
+  }
+  return client;
+}
+
+function scheduleJJBridgeReconnect() {
+  if (!jjAutoReconnectEnabled || jjAutoConnectRunning || jjReconnectTimer) return;
+  const delay = Math.min(250 * (2 ** Math.min(jjReconnectAttempts, 4)), 3000);
+  jjReconnectAttempts += 1;
+  $('#jj-bridge-detail').textContent = `联动连接已中断；${Math.ceil(delay / 1000)} 秒后自动重连，并重新核对完整棋盘（第 ${jjReconnectAttempts} 次）。`;
+  jjReconnectTimer = setTimeout(async () => {
+    jjReconnectTimer = null;
+    const client = state.jjBridge;
+    if (!jjAutoReconnectEnabled || !client || client.socket
+      || ['connecting', 'pairing', 'awaiting-sync', 'awaiting-ready', 'ready'].includes(client.state)) return;
+    const connected = await connectJJBridge();
+    if (!connected && jjAutoReconnectEnabled) scheduleJJBridgeReconnect();
+  }, delay);
+}
+
+async function discoverJJBridgePairing() {
+  try {
+    const pairingUrl = jjLaunchNonce
+      ? `./api/jj-bridge-pairing?nonce=${encodeURIComponent(jjLaunchNonce)}`
+      : './api/jj-bridge-pairing';
+    const response = await fetch(pairingUrl, { cache: 'no-store' });
+    if (!response.ok) return null;
+    const pairing = await response.json();
+    if (pairing?.available !== true
+      || !Number.isInteger(pairing.port)
+      || pairing.port < 1024
+      || pairing.port > 65535
+      || !/^[0-9a-f]{64}$/.test(pairing.pairingToken ?? '')) {
+      return null;
+    }
+    $('#jj-bridge-port').value = String(pairing.port);
+    jjBridgePairingToken = pairing.pairingToken;
+    $('#jj-bridge-detail').textContent = '已发现本机联动服务，正在自动配对…';
+    $('#jj-bridge-connect').textContent = '重新连接';
+    return pairing;
+  } catch {
+    return null;
+  }
+}
+
+async function connectJJBridge() {
+  if (jjBridgeConnectPromise) return jjBridgeConnectPromise;
+  const attempt = (async () => {
+    if (!await acquireJJBridgeTabOwnership()) {
+      $('#jj-bridge-status').textContent = '另一个 Chess 页面正在保持联动';
+      $('#jj-bridge-detail').textContent = '为防止同一 JJ 棋盘被重复点击，只有持有本机联动锁的页面可以连接。关闭另一个 Chess 联动页面后会自动接管。';
+      return false;
+    }
+    const client = installJJBridgeClient();
+    if (!client) return false;
+    if (client.socket || ['connecting', 'pairing', 'awaiting-sync', 'awaiting-ready', 'ready', 'paused'].includes(client.state)) {
+      return true;
+    }
+    let pairingToken = jjBridgePairingToken;
+    const discovered = await discoverJJBridgePairing();
+    if (discovered) pairingToken = jjBridgePairingToken;
+    const port = Number($('#jj-bridge-port').value);
+    if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+      toast('联动端口必须在 1024–65535 之间');
+      return false;
+    }
+    if (!pairingToken && !client.reconnectToken) return false;
+    try {
+      if (pairingToken) clearJJBridgeResumeState();
+      client.connect({
+        url: `ws://127.0.0.1:${port}`,
+        pairingToken,
+        reconnectToken: pairingToken ? '' : client.reconnectToken ?? '',
+      });
+      return true;
+    } catch (error) {
+      toast('无法连接 JJ 联动，请检查本机联动设置。');
+      return false;
+    }
+  })();
+  jjBridgeConnectPromise = attempt;
+  try {
+    return await attempt;
+  } finally {
+    if (jjBridgeConnectPromise === attempt) jjBridgeConnectPromise = null;
+  }
+}
+
+function applyJJNewGameSide(side) {
+  $('#mode-select').value = 'ai';
+  $('#side-select').value = side === 'red' ? 'black' : 'red';
+  state.playFlipped = side === 'black';
+  clearTimeout(state.aiMoveTimer);
+  state.aiMoveTimer = null;
+  hideCheckmateAnimation();
+  resetEngineAnalyses();
+  state.board = initialBoard();
+  state.side = RED;
+  state.history = [];
+  state.gameOver = false;
+  state.adjudication = null;
+  state.repetitionPending = null;
+  state.selectedSquare = null;
+  state.jjBridgeSnapshot = null;
+  state.jjBridgeMapping = null;
+  state.jjGameAdapter?.reset();
+  renderPlayBoard();
+  saveGame();
+}
+
+function canAutoRematch(gameID = state.jjBridgeSnapshot?.gameID) {
+  return Boolean(gameID && jjAutoConnectRequested && jjLaunchNonce && !jjReadOnlyMode
+    && jjAutoReconnectEnabled && jjBridgeTabLockHeld && !jjNewGameRunning
+    && !jjAutoConnectRunning && state.jjGameAdapter && !state.jjGameAdapter.autoPaused
+    && ['ready', 'paused'].includes(state.jjBridge?.state)
+    && state.jjBridgeSnapshot?.gameID === gameID);
+}
+
+async function checkJJAutoRematch() {
+  if (jjRematchCheckRunning || !canAutoRematch()) return;
+  jjRematchCheckRunning = true;
+  const gameID = state.jjBridgeSnapshot.gameID;
+  try {
+    const response = await fetch(`./api/jj-bridge-rematch?nonce=${encodeURIComponent(jjLaunchNonce)}`, { cache: 'no-store' });
+    if (!response.ok) return;
+    const evidence = await response.json();
+    if (evidence.gameID === gameID && canAutoRematch(gameID)) {
+      await startJJNewGame('auto', gameID);
+    } else if (evidence.visualStall?.gameID === gameID && !jjRecheck && canAutoRematch(gameID)
+      && evidence.visualStall.frameObservedAt > state.jjBridgeSnapshot.observedAt) {
+      $('#jj-bridge-status').textContent = '棋盘识别未通过，正在重新核验';
+      $('#jj-bridge-detail').textContent = '楚河保留最后确认的棋盘，不会猜走法。若 JJ 有遮罩，请先关闭，并保持棋盘可见。';
+    }
+  } catch (error) {
+    console.warn('[JJ rematch] result check failed:', error);
+  } finally {
+    jjRematchCheckRunning = false;
+  }
+}
+
+async function waitForJJNewGameStatus(statusUrl, automatic, observe) {
+  // The launcher owns the retry/cancel state. Automatic polling must not
+  // abandon a valid in-progress request and submit a second transition.
+  for (let attempt = 0; automatic || attempt < 1200; attempt += 1) {
+    const response = await fetch(statusUrl, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`无法读取新局状态（HTTP ${response.status}）`);
+    const status = await response.json();
+    observe(status);
+    if (status.state === 'failed') throw new Error(status.message || '新局启动失败');
+    if (status.state === 'ready') return status;
+    await new Promise((resolve) => setTimeout(resolve, automatic && attempt >= 20 ? 1000 : 250));
+  }
+  throw new Error('等待新局启动超时；请检查 .runtime/jj-bridge.log');
+}
+
+async function startJJNewGame(side, rematchGameID = null) {
+  if (!jjLaunchNonce || !jjAutoConnectRequested) {
+    $('#jj-bridge-detail').textContent = '请先通过 ./start_jj.sh 启动 JJ 本机联动。';
+    return;
+  }
+  const automatic = side === 'auto';
+  if ((!automatic && side !== 'red' && side !== 'black') || jjNewGameRunning) return;
+  if (automatic && !canAutoRematch(rematchGameID)) return;
+  if (jjAutoConnectRunning) {
+    toast('正在完成初次联动，请等待棋盘同步。');
+    return;
+  }
+  state.jjGameAdapter?.pauseAutoPlay();
+  cancelJJAutoSearch();
+  if (!automatic && (state.jjGameAdapter?.pendingMove || state.jjBridge?.pendingMove)) {
+    renderJJAutoPause();
+    toast('上一着已发送；请等待确认后重新选择新局执方。');
+    return;
+  }
+  finishJJRecheck();
+  jjNewGameRunning = true;
+  renderJJAutoPause();
+
+  const hadActiveSession = Boolean(state.jjGameAdapter?.ready || state.jjBridge?.socket);
+  const buttons = [...document.querySelectorAll('[data-jj-new-game-side]')];
+  buttons.forEach((item) => { item.disabled = true; });
+  jjAutoReconnectEnabled = false;
+  if (jjReconnectTimer) clearTimeout(jjReconnectTimer);
+  jjReconnectTimer = null;
+  jjReconnectAttempts = 0;
+  $('#jj-bridge-panel').dataset.state = 'connecting';
+  $('#jj-bridge-status').textContent = '正在准备新一局…';
+  $('#jj-bridge-detail').textContent = automatic ? '已检测到 JJ 局间切换，正在自动续局。'
+    : `已选择 JJ ${side === 'red' ? '红方' : '黑方'}；正在请求本机启动器重新识别棋盘。`;
+
+  try {
+    const endpoint = `./api/jj-bridge-new-game?nonce=${encodeURIComponent(jjLaunchNonce)}`;
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(automatic ? { side, gameID: rematchGameID } : { side }),
+      cache: 'no-store',
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.accepted !== true || !/^[0-9a-f]{32}$/.test(result.requestID ?? '')) {
+      throw new Error(result.error || `本机启动器拒绝请求（HTTP ${response.status}）`);
+    }
+
+    const statusUrl = `./api/jj-bridge-new-game-status?nonce=${encodeURIComponent(jjLaunchNonce)}&requestId=${encodeURIComponent(result.requestID)}`;
+    let oldSessionStopped = false;
+    const retireOldSession = () => {
+      if (oldSessionStopped) return;
+      // Keep the current session intact through Paddi preflight. Only release
+      // it after the supervisor confirms that the new board passed validation.
+      state.jjBridge?.disconnect('superseded-by-new-game');
+      state.jjGameAdapter?.reset();
+      clearJJBridgeResumeState();
+      jjBridgePairingToken = '';
+      oldSessionStopped = true;
+    };
+    const status = await waitForJJNewGameStatus(statusUrl, automatic, (status) => {
+      if (status.state === 'restarting') retireOldSession();
+      $('#jj-bridge-status').textContent = status.state === 'checking'
+        ? '正在核验 JJ 画面' : status.state === 'restarting' ? '正在重启联动' : '正在准备新局';
+      $('#jj-bridge-detail').textContent = '正在等待 JJ 启动器…';
+    });
+    if (!['red', 'black'].includes(status.side) || (!automatic && status.side !== side)) throw new Error('新局执方校验失败');
+    const confirmedSide = status.side;
+    retireOldSession();
+
+    applyJJNewGameSide(confirmedSide);
+    state.jjGameAdapter.autoPaused = false;
+    jjNewGameRunning = false;
+    jjAutoReconnectEnabled = true;
+    jjReconnectAttempts = 0;
+    const connected = await connectJJBridge();
+    if (!connected) {
+      scheduleJJBridgeReconnect();
+      $('#jj-bridge-status').textContent = '新局已启动，正在重连';
+      $('#jj-bridge-detail').textContent = 'JJ 新局已经通过视觉预检；Chess 正在重新配对并同步棋盘。';
+    }
+  } catch (error) {
+    $('#jj-bridge-panel').dataset.state = 'error';
+    $('#jj-bridge-status').textContent = '新局启动失败';
+    $('#jj-bridge-detail').textContent = '当前不会发送新局棋步；确认 JJ 已进入新棋盘后可重试。';
+    if (hadActiveSession && !automatic) {
+      jjAutoReconnectEnabled = true;
+      if (state.jjBridge?.state !== 'ready') scheduleJJBridgeReconnect();
+    }
+  } finally {
+    jjNewGameRunning = false;
+    buttons.forEach((item) => { item.disabled = !jjAutoConnectRequested || !jjLaunchNonce; });
+    renderJJAutoPause();
+  }
+}
+
+async function autoConnectJJBridgeFromStartup() {
+  if (jjAutoConnectRunning) return;
+  const params = new URLSearchParams(location.search);
+  if (params.get('jjAutoConnect') !== '1') return;
+  const jjSide = params.get('jjSide');
+  if (jjSide !== 'red' && jjSide !== 'black' && jjSide !== 'auto') {
+    $('#jj-bridge-detail').textContent = '自动连接参数无效，请重新运行 start_jj.sh。';
+    return;
+  }
+
+  jjAutoConnectRunning = true;
+  jjAutoReconnectEnabled = true;
+
+  // Apply the JJ-side mapping before waiting for the browser lock. This makes
+  // the Chess board orientation immediately reflect the real player side,
+  // even when an older tab still owns the previous lock.
+  $('#mode-select').value = 'ai';
+  if (jjSide !== 'auto') {
+    $('#side-select').value = jjSide === 'red' ? 'black' : 'red';
+    state.playFlipped = jjSide === 'black';
+  }
+  clearTimeout(state.aiMoveTimer);
+  state.aiMoveTimer = null;
+  resetEngineAnalyses();
+  state.board = initialBoard();
+  state.side = RED;
+  state.history = [];
+  state.gameOver = false;
+  state.adjudication = null;
+  state.repetitionPending = null;
+  state.selectedSquare = null;
+  renderPlayBoard();
+  saveGame();
+
+  // Every new launcher nonce is a new authoritative Chess↔JJ session. Notify
+  // upgraded tabs, force-acquire the Web Lock, and discard old reconnect
+  // credentials before constructing this launch's WebSocket client.
+  announceJJLaunchTakeover();
+  if (jjLaunchNonce && loadJJBridgeResumeState()?.launchNonce !== jjLaunchNonce) clearJJBridgeResumeState();
+  while (jjAutoReconnectEnabled && !jjBridgeTabLockHeld) {
+    if (await acquireJJBridgeTabOwnership({ steal: Boolean(jjLaunchNonce) })) break;
+    $('#jj-bridge-status').textContent = '等待另一个 Chess 页面释放联动锁';
+    $('#jj-bridge-detail').textContent = '同一局棋只允许一个 Chess 页面持有连接。当前页面会持续等待，不会另建连接或抢用重连令牌。';
+    await new Promise((resolve) => { jjBridgeLockWaitTimer = setTimeout(resolve, 1000); });
+    jjBridgeLockWaitTimer = null;
+  }
+  if (!jjAutoReconnectEnabled || !jjBridgeTabLockHeld) {
+    jjAutoConnectRunning = false;
+    return;
+  }
+
+  $('#jj-bridge-detail').textContent = '正在自动发现本机视觉服务并建立安全配对…';
+  const client = installJJBridgeClient();
+  if (!client) {
+    jjAutoConnectRunning = false;
+    return;
+  }
+
+  // Keep trying until the protocol reaches READY, not merely until a TCP
+  // socket opens. A one-shot pairing token may be consumed before the first
+  // full-board sync, in which case the client must resume with its rotated
+  // reconnect token instead of attempting to reuse the one-time grant.
+  let lastAttempt = 0;
+  for (let attempt = 0; attempt < 45 && jjAutoReconnectEnabled; attempt += 1) {
+    if (client.state === 'ready') {
+      jjAutoConnectRunning = false;
+      return;
+    }
+    if (client.socket || ['connecting', 'pairing', 'awaiting-sync', 'awaiting-ready'].includes(client.state)) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      continue;
+    }
+    const connected = await connectJJBridge();
+    if (!connected && !client.reconnectToken && !jjBridgePairingToken) {
+      $('#jj-bridge-detail').textContent = '正在等待 JJ 视觉服务发布有效配对信息…';
+    }
+    lastAttempt = attempt;
+    const retryDelay = Math.min(500 * (2 ** Math.min(attempt, 2)), 2000);
+    await new Promise((resolve) => setTimeout(resolve, retryDelay));
+  }
+  jjAutoConnectRunning = false;
+  $('#jj-bridge-detail').textContent = `自动连接未完成（${lastAttempt + 1} 次尝试）。请检查 JJ 窗口及本机联动设置。`;
+  if (jjAutoReconnectEnabled && client.state !== 'ready') scheduleJJBridgeReconnect();
+}
+
 function installEnginePanel() {
   if ($('#pikafish-panel')) return;
   const panel = document.createElement('section');
   panel.id = 'pikafish-panel';
   panel.className = 'panel engine-panel';
-  panel.innerHTML = `<div class="panel-title"><div><h2>Pikafish 引擎</h2><span id="pikafish-status" class="muted" role="status">正在准备本地引擎…</span></div><span class="engine-badge">WASM</span></div><div class="engine-toolbar"><button id="pikafish-start" class="secondary-button">正在加载…</button><button id="pikafish-analyze" class="primary-button" disabled>分析局面</button><label class="engine-depth"><span>搜索</span><select id="pikafish-depth" aria-label="搜索方式"><optgroup label="按深度"><option value="12">快速 · 12 层</option><option value="16" selected>中速 · 16 层</option><option value="20">标准 · 20 层</option><option value="30">最强 · 30 层</option></optgroup><optgroup label="按时间"><option value="time:3000">限时 · 3 秒</option><option value="time:5000">限时 · 5 秒</option><option value="time:7000">限时 · 7 秒</option><option value="time:10000">限时 · 10 秒</option><option value="time:30000">限时 · 30 秒</option></optgroup></select></label></div><div class="engine-game-options"><label class="engine-game-option">对弈模式<select id="mode-select"><option value="local">本地双人</option><option value="ai" selected>用户 vs AI</option><option value="ai-vs-ai">AI vs AI</option></select></label><label class="engine-game-option">你执哪方<select id="side-select"><option value="red">红方</option><option value="black">黑方</option></select></label></div><div id="pikafish-lines" class="engine-lines"></div><p class="engine-footnote">引擎按设备自动分配最多 32 个 CPU 线程。旧版引擎使用最多 256 MiB 哈希；新版 2 GiB WASM 引擎按设备内存自动使用 64–1280 MiB。首次运行会下载引擎程序、WASM 和棋力网络，并显示下载进度。</p>`;
+  panel.innerHTML = `<div class="panel-title"><div><div class="inline-panel-title"><h2>Pikafish 引擎</h2><button id="pikafish-upgrade" class="secondary-button" type="button">升级</button></div><span id="pikafish-status" class="muted" role="status">正在准备本地引擎…</span></div><span class="engine-badge">WASM</span></div><div class="engine-toolbar"><button id="pikafish-start" class="secondary-button">正在加载…</button><button id="pikafish-analyze" class="primary-button" disabled>分析局面</button><label class="engine-depth"><span>搜索</span><select id="pikafish-depth" aria-label="搜索方式"><optgroup label="按深度"><option value="12">快速 · 12 层</option><option value="16" selected>中速 · 16 层</option><option value="20">标准 · 20 层</option><option value="30">最强 · 30 层</option></optgroup><optgroup label="按时间"><option value="time:3000">限时 · 3 秒</option><option value="time:5000">限时 · 5 秒</option><option value="time:7000">限时 · 7 秒</option><option value="time:10000">限时 · 10 秒</option><option value="time:30000">限时 · 30 秒</option></optgroup></select></label></div><div class="engine-game-options"><label class="engine-game-option">对弈模式<select id="mode-select"><option value="local">本地双人</option><option value="ai" selected>用户 vs AI</option><option value="ai-vs-ai">AI vs AI</option></select></label><label class="engine-game-option">你执哪方<select id="side-select"><option value="red">红方</option><option value="black">黑方</option></select></label></div><div id="pikafish-lines" class="engine-lines"></div>`;
   $('.game-sidebar').prepend(panel);
   renderEngineLines();
 }
@@ -1045,43 +1863,37 @@ function renderEngineLines() {
   const container = $('#pikafish-lines');
   if (!container) return;
   container.replaceChildren();
-  for (const side of [RED, BLACK]) {
-    const analysis = state.engineAnalyses[side];
-    const current = analysis?.position === positionKey(state.board, state.side);
-    const section = document.createElement('section'); section.className = `engine-side-analysis ${side}`;
-    const heading = document.createElement('div'); heading.className = 'engine-side-heading';
-    const title = document.createElement('strong'); title.textContent = `${names[side]}自动分析`;
-    const context = document.createElement('small'); context.textContent = analysis ? (current ? '当前局面' : analysis.ply === 0 ? '开局局面' : `第 ${analysis.ply} 着后`) : `等待${names[side]}行棋时自动分析`;
-    heading.append(title, context); section.append(heading);
-    if (analysis) {
-      const status = document.createElement('p'); status.className = 'engine-side-status'; status.textContent = analysis.status; section.append(status);
-      const rows = document.createElement('div'); rows.className = 'engine-side-lines';
-      const analysisSide = analysis.side ?? side;
-      for (const { line, move, notation: moveNotation } of engineCandidateMoves(analysis.lines, analysis.board, analysisSide)) {
-        const row = document.createElement(current && $('#mode-select').value !== 'ai-vs-ai' ? 'button' : 'div');
-        if (row instanceof HTMLButtonElement) row.type = 'button';
-        row.className = `engine-line${current ? '' : ' historical'}`;
-        const notation = document.createElement('strong'); notation.textContent = moveNotation;
-        const score = document.createElement('span');
-        score.textContent = line.score ? (line.score.type === 'mate' ? `杀棋 ${line.score.value}` : `${(line.score.value / 100).toFixed(2)} 分`) : '评估中';
-        const depth = document.createElement('small'); depth.textContent = `深度 ${line.depth}`;
-        row.append(notation, score, depth);
-        if (current) row.addEventListener('click', async () => {
-          if ($('#mode-select').value === 'ai-vs-ai' || state.gameOver || state.aiBusy || analysis.position !== positionKey(state.board, state.side) || !legalMoves(state.board, analysisSide).some((candidate) => sameMove(candidate, move))) return;
-          await playMove(move);
-        });
-        rows.append(row);
-      }
-      if (!rows.children.length) {
-        const empty = document.createElement('p'); empty.className = 'move-empty';
-        const positionMoves = legalMoves(analysis.board, analysisSide);
-        empty.textContent = analysis.status === '分析中' ? '正在计算候选着法…' : positionMoves.length ? '暂无有效引擎候选着法（局面仍有合法着法）' : '该局面确实没有合法着法';
-        rows.append(empty);
-      }
-      section.append(rows);
-    }
-    container.append(section);
+  const analysis = state.engineAnalyses[RED];
+  if (!analysis) return;
+  const current = analysis.position === positionKey(state.board, state.side);
+  const section = document.createElement('section');
+  section.className = 'engine-side-analysis red';
+  const status = document.createElement('p'); status.className = 'engine-side-status'; status.textContent = analysis.status; section.append(status);
+  const rows = document.createElement('div'); rows.className = 'engine-side-lines';
+  const analysisSide = analysis.side ?? RED;
+  for (const { line, move, notation: moveNotation } of engineCandidateMoves(analysis.lines, analysis.board, analysisSide)) {
+    const row = document.createElement(current && $('#mode-select').value !== 'ai-vs-ai' ? 'button' : 'div');
+    if (row instanceof HTMLButtonElement) row.type = 'button';
+    row.className = `engine-line${current ? '' : ' historical'}`;
+    const notation = document.createElement('strong'); notation.textContent = moveNotation;
+    const score = document.createElement('span');
+    score.textContent = line.score ? (line.score.type === 'mate' ? `杀棋 ${line.score.value}` : `${(line.score.value / 100).toFixed(2)} 分`) : '评估中';
+    const depth = document.createElement('small'); depth.textContent = `深度 ${line.depth}`;
+    row.append(notation, score, depth);
+    if (current) row.addEventListener('click', async () => {
+      if ($('#mode-select').value === 'ai-vs-ai' || state.gameOver || state.aiBusy || state.jjGameAdapter?.ready || analysis.position !== positionKey(state.board, state.side) || !legalMoves(state.board, analysisSide).some((candidate) => sameMove(candidate, move))) return;
+      await playMove(move);
+    });
+    rows.append(row);
   }
+  if (!rows.children.length) {
+    const empty = document.createElement('p'); empty.className = 'move-empty';
+    const positionMoves = legalMoves(analysis.board, analysisSide);
+    empty.textContent = analysis.status === '分析中' ? '正在计算候选着法…' : positionMoves.length ? '暂无有效引擎候选着法（局面仍有合法着法）' : '该局面确实没有合法着法';
+    rows.append(empty);
+  }
+  section.append(rows);
+  container.append(section);
 }
 
 function getPikafishSearchConfig(value) {
@@ -1093,8 +1905,23 @@ function getPikafishSearchConfig(value) {
   return { depth, label: `${depth}层`, description: `${depth} 层深度搜索` };
 }
 
-async function requestPikafishAnalysis({ multiPv = 1 } = {}) {
-  if (!state.pikafish?.ready || state.gameOver) return null;
+function reservePikafishForJJ() {
+  return jjAutoConnectRequested || Boolean(state.jjGameAdapter?.ready)
+    || ['awaiting-sync', 'awaiting-ready', 'ready'].includes(state.jjBridge?.state);
+}
+
+function renderPikafishAnalyzeButton() {
+  const button = $('#pikafish-analyze');
+  if (!button) return;
+  const reserved = reservePikafishForJJ();
+  button.disabled = !state.pikafish?.ready || Boolean(state.engineAnalysisTask) || reserved;
+  button.textContent = state.engineAnalysisTask ? '分析中…' : reserved ? '联动优先'
+    : state.engineAnalysisTarget ? '重新分析' : '分析局面';
+  button.title = reserved ? 'JJ 联动时只搜索需要落子的局面，避免占用用时。' : '';
+}
+
+async function requestPikafishAnalysis({ multiPv = 1, forMove = false, signal, searchConfig } = {}) {
+  if (!state.pikafish?.ready || state.gameOver || signal?.aborted || (!forMove && reservePikafishForJJ())) return null;
   const board = [...state.board]; const side = state.side; const position = positionKey(board, side);
   const previousTarget = state.engineAnalysisTarget;
   if (previousTarget) {
@@ -1103,23 +1930,22 @@ async function requestPikafishAnalysis({ multiPv = 1 } = {}) {
       previous.status = '局面更新，保留已得结果';
     }
   }
-  const searchConfig = getPikafishSearchConfig($('#pikafish-depth').value);
+  searchConfig ??= getPikafishSearchConfig($('#pikafish-depth').value);
   const firstMove = state.history[0];
   const positionHistory = firstMove ? {
     board: firstMove.previousBoard,
     side: firstMove.previousSide,
     moves: state.history.map(({ move }) => move),
   } : { board, side, moves: [] };
-  const task = state.pikafish.analyze(board, side, { ...searchConfig, multiPv, positionHistory });
+  const task = state.pikafish.analyze(board, side, { ...searchConfig, multiPv, positionHistory, signal });
   const analysisId = task.analysisId;
   const analysis = { analysisId, board, side, position, ply: state.history.length, ...searchConfig, lines: [], status: '分析中' };
   state.engineAnalyses[side] = analysis;
   state.engineAnalysisTarget = { analysisId, side };
   state.engineAnalysisTask = task;
   renderEngineLines();
-  const analyzeButton = $('#pikafish-analyze');
-  if (analyzeButton) { analyzeButton.disabled = true; analyzeButton.textContent = '分析中…'; }
-  $('#pikafish-status').textContent = `自动分析 · ${names[side]}行棋 · ${searchConfig.label}`;
+  renderPikafishAnalyzeButton();
+  $('#pikafish-status').textContent = `${forMove ? '落子搜索' : '自动分析'} · ${names[side]}行棋 · ${searchConfig.label}`;
   try {
     const bestmove = await task;
     if (state.engineAnalyses[side]?.analysisId === analysisId && bestmove && bestmove !== '(none)' && !engineCandidateMoves(analysis.lines, board, side).length) {
@@ -1136,18 +1962,23 @@ async function requestPikafishAnalysis({ multiPv = 1 } = {}) {
   } finally {
     if (state.engineAnalysisTask === task) {
       state.engineAnalysisTask = null;
-      const button = $('#pikafish-analyze');
-      if (button) { button.disabled = !state.pikafish?.ready; button.textContent = '重新分析'; }
       renderPlayBoard();
     }
   }
 }
 
+let pikafishStarting = false;
+let pikafishUpgrading = false;
+
 async function startPikafish({ automatic = false } = {}) {
+  if (pikafishStarting || pikafishUpgrading) return;
+  pikafishStarting = true;
   const button = $('#pikafish-start'); const status = $('#pikafish-status');
+  if (jjAutoConnectRequested) jjEngineStarting = true;
   beginEngineDownloadNotice();
   button.disabled = true; button.textContent = '正在加载…';
   status.textContent = '正在下载并初始化引擎资源…';
+  let analysisPaintPending = false;
   const engine = new PikafishEngine((message) => {
     updateEngineDownloadNotice(message);
     if (message.type === 'progress') {
@@ -1158,7 +1989,16 @@ async function startPikafish({ automatic = false } = {}) {
     } else if (message.type === 'status') status.textContent = message.text;
     else if (message.type === 'analysis') {
       const analysis = state.engineAnalyses[message.side];
-      if (analysis?.analysisId === message.analysisId) { analysis.lines = message.lines; renderPlayBoard(); renderEngineLines(); }
+      if (state.pikafish === engine && analysis?.analysisId === message.analysisId) {
+        analysis.lines = message.lines;
+        if (!analysisPaintPending) {
+          analysisPaintPending = true;
+          requestAnimationFrame(() => {
+            analysisPaintPending = false;
+            if (state.pikafish === engine) renderPlayBoard();
+          });
+        }
+      }
     } else if (message.type === 'runtime-error') {
       status.textContent = `引擎搜索失败：${message.message}`;
       button.disabled = false;
@@ -1168,18 +2008,22 @@ async function startPikafish({ automatic = false } = {}) {
   });
   try {
     await engine.start();
+    jjEngineStarting = false;
     state.pikafish?.close(); state.pikafish = engine;
     finishEngineDownloadNotice();
     status.textContent = engine.version?.version ? `已就绪 · Pikafish ${engine.version.version}` : '已就绪 · Pikafish WebAssembly';
     $('#pikafish-analyze').disabled = false;
     button.textContent = '引擎已加载';
     renderPlayBoard();
-    if ($('#mode-select').value === 'ai-vs-ai') {
+    if (reservePikafishForJJ()) {
+      state.jjGameAdapter?.scheduleNextAiMove();
+    } else if ($('#mode-select').value === 'ai-vs-ai') {
       if (state.aiVsAiRunning) void scheduleAiMove();
     } else if ($('#mode-select').value === 'ai' && state.side !== $('#side-select').value) {
       void scheduleAiMove();
     } else void requestPikafishAnalysis();
   } catch (error) {
+    jjEngineStarting = false;
     finishEngineDownloadNotice(error);
     engine.close(); button.disabled = false; button.textContent = '重试加载';
     status.textContent = `加载失败：${error.message}`;
@@ -1190,6 +2034,88 @@ async function startPikafish({ automatic = false } = {}) {
       void scheduleAiMove();
     }
     if (!automatic) toast('Pikafish 加载失败，请查看引擎状态中的具体原因');
+  } finally {
+    pikafishStarting = false;
+  }
+}
+
+async function upgradePikafish() {
+  if (pikafishUpgrading) return;
+  if (pikafishStarting || state.aiBusy || state.aiVsAiRunning || reservePikafishForJJ()) {
+    toast('请等当前引擎任务结束后再升级');
+    return;
+  }
+  const old = state.pikafish;
+  const button = $('#pikafish-upgrade');
+  const status = $('#pikafish-status');
+  const previousStatus = status.textContent;
+  pikafishUpgrading = true;
+  button.disabled = true;
+  button.textContent = '升级中…';
+  let candidate;
+  let analysisPaintPending = false;
+  candidate = new PikafishEngine((message) => {
+    if (pikafishUpgrading && message.type === 'status') status.textContent = message.text;
+    if (state.pikafish !== candidate) return;
+    if (message.type === 'analysis') {
+      const analysis = state.engineAnalyses[message.side];
+      if (analysis?.analysisId !== message.analysisId) return;
+      analysis.lines = message.lines;
+      if (analysisPaintPending) return;
+      analysisPaintPending = true;
+      requestAnimationFrame(() => {
+        analysisPaintPending = false;
+        if (state.pikafish === candidate) renderPlayBoard();
+      });
+    }
+    if (message.type === 'runtime-error') {
+      status.textContent = '引擎搜索失败，请重新加载';
+      $('#pikafish-start').disabled = false;
+      $('#pikafish-start').textContent = '重试加载';
+      $('#pikafish-analyze').disabled = true;
+    }
+  });
+  try {
+    const newer = await candidate.start({ upgradeFrom: old?.version ?? {} });
+    if (!newer) {
+      toast('暂无更新的兼容版本，保留当前引擎');
+      return;
+    }
+    const initial = initialBoard();
+    const best = await candidate.analyze(initial, RED, { depth: 1, signal: AbortSignal.timeout(10000) });
+    const bestICCS = best && engineMoveToICCS(best);
+    const selected = bestICCS && { from: fromICCS(bestICCS.slice(0, 2)), to: fromICCS(bestICCS.slice(2, 4)) };
+    const legal = selected && legalMoves(initial, RED).some((move) => sameMove(move, selected));
+    if (!legal) throw new Error('新引擎未返回合法着法');
+    if (state.pikafish !== old || state.aiBusy || state.aiVsAiRunning || reservePikafishForJJ()) {
+      toast('检测到新的对弈任务，已保留当前引擎');
+      return;
+    }
+    await candidate.saveUpgrade();
+    if (state.pikafish !== old || state.aiBusy || state.aiVsAiRunning || reservePikafishForJJ()) {
+      toast('新版已验证保存，下次启动生效');
+      return;
+    }
+    state.pikafish = candidate;
+    old?.close();
+    resetEngineAnalyses();
+    $('#pikafish-start').disabled = true;
+    $('#pikafish-start').textContent = '引擎已加载';
+    $('#pikafish-analyze').disabled = false;
+    status.textContent = `已就绪 · ${candidate.version.version}`;
+    renderPlayBoard();
+    void requestPikafishAnalysis();
+    toast('Pikafish 已升级');
+  } catch {
+    toast('暂未能升级，当前引擎未更改');
+  } finally {
+    if (state.pikafish !== candidate) {
+      candidate.close();
+      status.textContent = previousStatus;
+    }
+    pikafishUpgrading = false;
+    button.disabled = false;
+    button.textContent = '升级';
   }
 }
 
@@ -1203,17 +2129,28 @@ function setView(view) {
   document.querySelectorAll('.nav-button').forEach((button) => button.classList.toggle('active', button.dataset.view === view));
   document.querySelectorAll('.view').forEach((node) => node.classList.toggle('active', node.id === `${view}-view`));
   $('#study-header-actions').hidden = view !== 'study';
-  if (view === 'play') renderPlayBoard();
+  if (view === 'play') {
+    renderPlayBoard();
+    if (!jjBridgePairingToken && !jjAutoConnectRequested) void discoverJJBridgePairing();
+  }
 }
 
 function bindEvents() {
   installEnginePanel();
+  installJJBridgePanel();
+  installJJBridgeClient();
+  ensureJJBridgeControlChannel();
   $('#engine-download-close').addEventListener('click', () => {
     engineDownloadDismissed = true;
     $('#engine-download-banner').hidden = true;
   });
   document.addEventListener('pointerdown', unlockMoveAudio);
   document.addEventListener('keydown', unlockMoveAudio);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && moveAudio?.state === 'suspended') {
+      moveAudio.resume().catch(() => {});
+    }
+  });
   document.querySelectorAll('.nav-button').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
   $('#import-file').addEventListener('change', (event) => importFile(event.target.files[0]));
   $('#import-folder').addEventListener('change', (event) => importXqfFolder(event.target.files));
@@ -1231,6 +2168,27 @@ function bindEvents() {
   });
   $('#study-flip').addEventListener('click', () => { state.studyFlipped = !state.studyFlipped; renderStudyBoard(); });
   $('#play-flip').addEventListener('click', () => { state.playFlipped = !state.playFlipped; renderPlayBoard(); });
+  $('#jj-bridge-connect').addEventListener('click', () => {
+    jjAutoReconnectEnabled = true;
+    if (jjReconnectTimer) clearTimeout(jjReconnectTimer);
+    jjReconnectTimer = null;
+    void connectJJBridge();
+  });
+  $('#jj-continue').addEventListener('click', continueJJGame);
+  $('#jj-auto-pause').addEventListener('click', toggleJJAutoPause);
+  document.querySelectorAll('[data-jj-new-game-side]').forEach((button) => {
+    button.addEventListener('click', () => { void startJJNewGame(button.dataset.jjNewGameSide); });
+  });
+  $('#jj-bridge-disconnect').addEventListener('click', () => {
+    jjAutoReconnectEnabled = false;
+    if (jjReconnectTimer) clearTimeout(jjReconnectTimer);
+    jjReconnectTimer = null;
+    if (jjBridgeLockWaitTimer) clearTimeout(jjBridgeLockWaitTimer);
+    jjBridgeLockWaitTimer = null;
+    jjReconnectAttempts = 0;
+    state.jjBridge?.disconnect('user-disconnect');
+    releaseJJBridgeTabOwnership();
+  });
   $('#save-record-open').addEventListener('click', openSaveRecordDialog);
   $('#save-record-folder').addEventListener('change', (event) => {
     const newFolder = event.target.value === 'new';
@@ -1263,17 +2221,26 @@ function bindEvents() {
   });
   $('#side-select').addEventListener('change', () => { if ($('#mode-select').value === 'ai') { hideCheckmateAnimation(); resetEngineAnalyses(); state.board = initialBoard(); state.side = RED; state.history = []; state.gameOver = false; state.adjudication = null; state.repetitionPending = null; renderPlayBoard(); saveGame(); if ($('#side-select').value === 'black') scheduleAiMove(); else if (state.pikafish?.ready) void requestPikafishAnalysis(); } });
   $('#pikafish-start').addEventListener('click', startPikafish);
+  $('#pikafish-upgrade').addEventListener('click', upgradePikafish);
   $('#pikafish-analyze').addEventListener('click', analyzePikafish);
-  $('#pikafish-depth').addEventListener('change', () => { renderPlayBoard(); if (state.pikafish?.ready) void requestPikafishAnalysis(); });
+  $('#pikafish-depth').addEventListener('change', () => { renderPlayBoard(); if (!state.aiBusy && state.pikafish?.ready) void requestPikafishAnalysis(); });
   $('#settings-button').addEventListener('click', openSettings);
   $('#clear-key').addEventListener('click', async () => { state.settings = { ...state.settings, apiKey: '' }; await saveSettings(state.settings); $('#api-key').value = ''; toast('本机 API 密钥已清除'); });
   $('#clear-data').addEventListener('click', async () => {
     if (!confirm('这会删除此浏览器中的导入棋谱、对局和设置，且无法恢复。建议先导出备份。继续吗？')) return;
+    jjAutoReconnectEnabled = false;
+    if (jjReconnectTimer) clearTimeout(jjReconnectTimer);
+    jjReconnectTimer = null;
+    if (jjBridgeLockWaitTimer) clearTimeout(jjBridgeLockWaitTimer);
+    jjBridgeLockWaitTimer = null;
+    jjAutoConnectRunning = false;
+    releaseJJBridgeTabOwnership();
+    state.jjBridge?.disconnect('user-disconnect'); clearJJBridgeResumeState();
     await recordRepository.clearAll(); state.records = []; state.currentRecord = null; state.history = []; state.board = initialBoard(); state.side = RED; state.gameOver = false; state.adjudication = null; state.repetitionPending = null; state.settings = {};
     renderLibrary(); renderStudyBoard(); renderPlayBoard(); $('#api-url').value = ''; $('#api-model').value = ''; $('#api-key').value = ''; toast('本机数据已清除');
   });
   $('#save-settings').addEventListener('click', async (event) => {
-    event.preventDefault(); state.settings = { apiUrl: $('#api-url').value.trim(), model: $('#api-model').value.trim(), apiKey: $('#api-key').value.trim() };
+    event.preventDefault(); state.settings = { ...state.settings, apiUrl: $('#api-url').value.trim(), model: $('#api-model').value.trim(), apiKey: $('#api-key').value.trim() };
     await saveSettings(state.settings); $('#settings-dialog').close(); toast('设置已保存在本机浏览器');
   });
 }
@@ -1287,24 +2254,44 @@ async function initialize() {
   document.querySelector('[data-view="study"]').textContent = '棋谱复盘';
   document.querySelector('[data-view="play"]').textContent = 'AI 研究与对弈';
   bindEvents();
+  setView('play');
   setupPwaInstall();
+  if (jjAutoConnectRequested) void startPikafish({ automatic: true });
   try {
-    const response = await fetch('./data/records/modern-games.json');
-    if (response.ok) state.builtinRecords = await response.json();
+    const responses = await Promise.all([
+      fetch('./data/records/modern-games.json'),
+      fetch('./data/records/ancient-games.json'),
+    ]);
+    const catalogues = await Promise.all(responses.map((response) => response.ok ? response.json() : []));
+    state.builtinRecords = catalogues.flat();
   } catch { toast('内置棋谱暂时无法读取'); }
   try {
     state.settings = await loadSettings();
+    const savedBridgePort = Number(state.settings.jjBridgePort);
+    if (Number.isInteger(savedBridgePort) && savedBridgePort >= 1024 && savedBridgePort <= 65535) {
+      $('#jj-bridge-port').value = String(savedBridgePort);
+    }
     const savedGame = await recordRepository.getState('active-game');
     if (savedGame?.board?.length === 90 && Array.isArray(savedGame.history)) {
       state.board = savedGame.board; state.side = savedGame.side; state.history = savedGame.history; state.gameOver = savedGame.gameOver; state.adjudication = savedGame.adjudication ?? null; state.repetitionPending = savedGame.repetitionPending ?? null;
       $('#mode-select').value = savedGame.mode ?? 'ai'; $('#side-select').value = savedGame.userSide ?? 'red';
     }
   } catch { $('#storage-status').textContent = '本地存储不可用'; }
+  const startupParams = new URLSearchParams(location.search);
+  if (startupParams.get('jjAutoConnect') === '1') {
+    const startupJJSide = startupParams.get('jjSide');
+    if (startupJJSide === 'red' || startupJJSide === 'black') {
+      $('#mode-select').value = 'ai';
+      $('#side-select').value = startupJJSide === 'red' ? 'black' : 'red';
+    }
+  }
   renderStudyBoard(); renderPlayBoard();
   // Start the engine before loading the large self-hosted game collection.
   // Fresh clones can contain tens of thousands of records, so catalogue I/O
   // must not hold engine initialization behind one huge API response.
-  void startPikafish({ automatic: true });
+  if (!jjAutoConnectRequested) void startPikafish({ automatic: true });
+  void autoConnectJJBridgeFromStartup();
+  if (jjAutoConnectRequested && !jjReadOnlyMode) setInterval(() => { void checkJJAutoRematch(); }, 1500);
   void refreshRecords();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).catch(() => {});
